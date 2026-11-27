@@ -40,7 +40,7 @@
         }
 
         .back-link {
-            color: #d9b84a;
+            color: #f59e0b;
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 600;
@@ -54,7 +54,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .doc-section {
@@ -66,20 +66,23 @@
         }
 
         h1 {
-            font-size: 1.8rem;
+            font-size: 2rem;
             margin-bottom: 12px;
-        }
-
-        h2 {
-            font-size: 1.2rem;
-            margin: 20px 0 10px;
             color: #ffffff;
         }
 
+        h2 {
+            font-size: 1.25rem;
+            margin: 24px 0 12px;
+            color: #ffffff;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 6px;
+        }
+
         p, li {
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         ul {
@@ -89,13 +92,25 @@
 
         .badge {
             display: inline-block;
-            background: rgba(217, 184, 74, 0.15);
-            color: #d9b84a;
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
             padding: 4px 12px;
             border-radius: 16px;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 16px;
+        }
+
+        .code-block {
+            background: #090a0d;
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            overflow-x: auto;
+            margin: 12px 0 20px;
         }
 
         footer {
@@ -109,42 +124,70 @@
 <body class="lang-en">
 
     <div class="back-nav">
-        <a href="index.html" class="back-link">← <span class="en">Back to Main Hub</span><span class="ru">На главную</span></a>
+        <a href="index.html" class="back-link">← <span class="en">Back to Main Hub</span><span class="ru">Вернуться на главную</span></a>
         <button class="lang-btn" id="lang-btn" onclick="toggleLanguage()">EN / RU</button>
     </div>
 
     <section class="doc-section">
         <h1>AutoPosterApp</h1>
-        <span class="badge">Python 3.12 | REST & OAuth Architecture</span>
+        <span class="badge">Python 3.12 | Modular Automation System</span>
 
+        <!-- English Documentation -->
         <div class="en">
-            <p>AutoPosterApp is an automated cross-platform distribution software built to share digital artwork simultaneously across social networks.</p>
-            <h2>Technical Features</h2>
+            <p><strong>AutoPosterApp (AutoPoster_TMS_bot)</strong> is a modular desktop application designed for digital creators to automate multi-platform art distribution across social networks.</p>
+
+            <h2>Core Capabilities</h2>
             <ul>
-                <li>MD5 hash deduplication caching to prevent duplicate postings.</li>
-                <li>Automatic high-resolution image compression for platform-specific size limits (e.g. Bluesky AT Protocol 2MB limit).</li>
-                <li>Direct API integrations for Telegram, Discord, Tumblr, Bluesky, and Pinterest Sandbox.</li>
+                <li><strong>Multi-Platform Publishing:</strong> One-click posting to Telegram, Discord, Tumblr, Bluesky (AT Protocol), and Pinterest Sandbox.</li>
+                <li><strong>Smart Deduplication:</strong> Calculates local MD5 hashes for uploaded artwork and cross-references a local <code>published_history.json</code> database to prevent duplicate posts.</li>
+                <li><strong>On-the-Fly Optimization:</strong> Automatically compresses images over 1.8MB via Pillow and scales resolution to fit strict platform limits (e.g. Bluesky 2MB blob cap).</li>
+                <li><strong>Markdown & HTML Formatting:</strong> Preserves custom line breaks, tags, and formatting rules tailored per platform adapter.</li>
             </ul>
 
-            <h2>Privacy Policy & Terms of Service</h2>
-            <p><strong>1. Token Security:</strong> All API keys, consumer secrets, access tokens, and webhook URLs are stored locally on the owner's machine inside settings.py and are never exposed.</p>
-            <p><strong>2. User Data Privacy:</strong> The application does not harvest, store, or share any personal information from platform followers or third-party users.</p>
-            <p><strong>3. API Usage:</strong> Network requests are dispatched exclusively to official API endpoints for creator content publication.</p>
+            <h2>Project Architecture</h2>
+            <div class="code-block">
+AutoPoster/<br>
+├── core/                # Core manager & MD5 payload logic<br>
+├── platforms/<br>
+│   ├── adapters/        # Platform-specific interface adapters<br>
+│   └── raw_bots/        # Low-level REST API & OAuth clients<br>
+├── settings.py          # Isolated tokens & secrets<br>
+└── main.py              # Central entry point
+            </div>
+
+            <h2 id="privacy">Privacy Policy & Terms of Service</h2>
+            <p><strong>1. Local Token Storage:</strong> All API tokens, OAuth keys, and secrets are stored locally on the user's personal computer inside <code>settings.py</code> and are never transmitted to external third-party servers.</p>
+            <p><strong>2. User Data Privacy:</strong> AutoPosterApp does not harvest, store, track, or share personal data, telemetry, or user information from channel followers or platform accounts.</p>
+            <p><strong>3. API Usage:</strong> All API calls are executed strictly directly to official platform endpoints (Telegram API, Pinterest Sandbox API, Bluesky XRPC, Tumblr API v2, Discord Webhooks) solely to publish author content.</p>
         </div>
 
+        <!-- Russian Documentation -->
         <div class="ru">
-            <p>AutoPosterApp — это автоматизированная кроссплатформенная система для одновременно публикации цифрового контента в социальных сетях.</p>
-            <h2>Технические возможности</h2>
+            <p><strong>AutoPosterApp (AutoPoster_TMS_bot)</strong> — это модульная система автоматизации, разработанная для авторов цифрового контента для одновременной дистрибуции арт-работ в социальные сети.</p>
+
+            <h2>Основные возможности</h2>
             <ul>
-                <li>Кэширование и защита от повторных публикаций по MD5-хэшам.</li>
-                <li>Автоматическая оптимизация и сжатие изображений под лимиты сетей (например, лимит 2 МБ в Bluesky AT Protocol).</li>
-                <li>Прямая интеграция с API Telegram, Discord, Tumblr, Bluesky и Pinterest Sandbox.</li>
+                <li><strong>Мультипостинг:</strong> Публикация в один клик в Telegram, Discord, Tumblr, Bluesky (AT Protocol) и Pinterest Sandbox.</li>
+                <li><strong>Защита от дублей:</strong> Расчёт MD5-хэшей загружаемых файлов и сверка с базой <code>published_history.json</code> для предотвращения повторных отправок.</li>
+                <li><strong>Авто-сжатие:</strong> Оптимизация тяжелых изображений (>1.8 МБ) через Pillow со сжатием разрешения под требования сетей (например, лимит 2 МБ в Bluesky).</li>
+                <li><strong>Форматирование:</strong> Сохранение переносов строк, хэштегов и правил разметки под спецификацию каждого адаптера.</li>
             </ul>
 
-            <h2>Политика Конфиденциальности и Условия</h2>
-            <p><strong>1. Безопасность ключей:</strong> Все API-ключи, токены доступа и Webhook URL хранятся исключительно локально на ПК владельца в файле settings.py.</p>
-            <p><strong>2. Конфиденциальность данных:</strong> Бот не собирает, не сохраняет и не передаёт личные данные пользователей или подписчиков платформ.</p>
-            <p><strong>3. Использование API:</strong> Запросы отправляются только к официальным эндпоинтам социальных сетей для размещения материалов автора.</p>
+            <h2>Архитектура проекта</h2>
+            <div class="code-block">
+AutoPoster/<br>
+├── core/                # Менеджер публикаций и дедупликация MD5<br>
+├── platforms/<br>
+│   ├── adapters/        # Адаптеры платформ<br>
+│   └── raw_bots/        # Клиенты REST API и OAuth1/2<br>
+├── settings.py          # Центральный конфиг токенов<br>
+└── main.py              # Точка входа
+            </div>
+
+            <h2 id="privacy">Политика Конфиденциальности и Условия</h2>
+            <p><strong>1. Хранение токенов:</strong> Все API-ключи, токены и секреты хранятся исключительно локально на ПК пользователя в файле <code>settings.py</code> и никогда не передаются на сторонние серверы.</p>
+            <p><strong>2. Конфиденциальность:</strong> Приложение не собирает, не отслеживает, не сохраняет и не передаёт личные данные пользователей или подписчиков платформ.</p>
+            <p><strong>3. Использование API:</strong> Запросы отправляются напрямую к официальным эндпоинтам платформ только для размещения материалов автора.</p>
         </div>
     </section>
 
