@@ -12,7 +12,7 @@
             --bg-color: #0d0f12;
             --card-bg: #15181e;
             --card-border: #242933;
-            --accent-yellow: #f59e0b;
+            --accent-yellow: #d97706;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
@@ -36,13 +36,14 @@
         body.lang-en .ru { display: none; }
         body.lang-ru .en { display: none; }
 
+        /* Мягкий полупрозрачный оверлей над кишк.png */
         header {
             position: relative;
             padding: 44px 28px;
             border-radius: 14px;
             border: 1px solid var(--card-border);
             margin-bottom: 32px;
-            background-image: linear-gradient(rgba(13, 15, 18, 0.82), rgba(13, 15, 18, 0.90)), url('кишк.png');
+            background-image: linear-gradient(rgba(13, 15, 18, 0.40), rgba(13, 15, 18, 0.65)), url('кишк.png');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -56,15 +57,17 @@
             letter-spacing: -0.5px;
             margin-bottom: 6px;
             color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
 
         .subtitle {
-            color: #e5e7eb;
+            color: #f3f4f6;
             font-size: 0.95rem;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
         }
 
         .lang-btn {
-            background: rgba(21, 24, 30, 0.85);
+            background: rgba(21, 24, 30, 0.80);
             color: #ffffff;
             border: 1px solid #3b4252;
             padding: 8px 16px;
@@ -72,7 +75,6 @@
             cursor: pointer;
             font-size: 0.85rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
             backdrop-filter: blur(4px);
             transition: all 0.2s ease;
         }
@@ -99,6 +101,7 @@
             margin-bottom: 0;
         }
 
+        /* Баннеры с легкой фильтрацией для яркости */
         .banner-img {
             width: 100%;
             aspect-ratio: 3 / 1;
@@ -107,6 +110,12 @@
             border: 1px solid var(--card-border);
             margin-bottom: 32px;
             display: block;
+            filter: brightness(0.92);
+            transition: filter 0.2s ease;
+        }
+
+        .banner-img:hover {
+            filter: brightness(1);
         }
 
         .social-grid {
@@ -121,7 +130,7 @@
             padding: 24px 18px;
             text-decoration: none;
             text-align: center;
-            border: 1px solid rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             display: flex;
             flex-direction: column;
@@ -131,7 +140,7 @@
 
         .social-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
 
         .social-card h3 {
@@ -140,22 +149,21 @@
             font-size: 1.25rem;
             margin-bottom: 6px;
             letter-spacing: -0.3px;
-            color: #1c1917;
         }
 
         .social-card p {
             font-size: 0.85rem;
-            color: #292524;
             font-weight: 600;
-            opacity: 0.9;
+            opacity: 0.95;
         }
 
-        .card-1 { background: linear-gradient(135deg, #d97706, #b45309); }
-        .card-2 { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .card-3 { background: linear-gradient(135deg, #eab308, #ca8a04); }
-        .card-4 { background: linear-gradient(135deg, #facc15, #eab308); }
-        .card-5 { background: linear-gradient(135deg, #fde047, #facc15); }
-        .card-6 { background: linear-gradient(135deg, #fef08a, #fde047); }
+        /* Приглушённые, благородные оттенки тёплого жёлтого и янтаря */
+        .card-1 { background: linear-gradient(135deg, #6b3e11, #4d2b09); color: #f3f4f6; }
+        .card-2 { background: linear-gradient(135deg, #804d15, #5e370d); color: #f3f4f6; }
+        .card-3 { background: linear-gradient(135deg, #965d18, #71440f); color: #ffffff; }
+        .card-4 { background: linear-gradient(135deg, #a86c1c, #825212); color: #ffffff; }
+        .card-5 { background: linear-gradient(135deg, #b87b20, #915f14); color: #ffffff; }
+        .card-6 { background: linear-gradient(135deg, #c78924, #a16c17); color: #ffffff; }
 
         .app-link-card {
             background: var(--card-bg);
@@ -201,12 +209,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         footer a {
-            color: var(--accent-yellow);
+            color: #fbbf24;
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
@@ -269,9 +277,10 @@
         </div>
     </section>
 
-    <!-- Первое кадрированное фото 3:1 с экранированным именем -->
+    <!-- Баннер 1 (кишка с кляне.png) -->
     <img src="кишка%20с%20кляне.png" alt="Artwork Banner 1" class="banner-img">
 
+    <!-- Приглушенные градиенты соцсетей -->
     <section class="social-grid">
         <a href="https://t.me/your_telegram" class="social-card card-1" target="_blank">
             <h3>Telegram</h3>
@@ -317,7 +326,7 @@
         </a>
     </section>
 
-    <!-- Второе кадрированное фото 3:1 с экранированным именем -->
+    <!-- Баннер 2 (люмиа дженна и франка копия.png) -->
     <img src="люмиа%20дженна%20и%20франка%20копия.png" alt="Artwork Banner 2" class="banner-img">
 
     <a href="app.html" class="app-link-card">
@@ -338,12 +347,12 @@
         <span>© 2026 chudovysko (Schrödinger's Mom's Dough)</span>
         <span class="footer-sep">•</span>
         <a href="privacy.html" target="_blank">
-            <span class="en">Privacy Policy & Terms</span>
+            <span class="en">Privacy Policy</span>
             <span class="ru">Политика Конфиденциальности</span>
         </a>
         <span class="footer-sep">•</span>
-        <a href="https://t.me/your_telegram" target="_blank">
-            <span class="en">Contact & Feedback</span>
+        <a href="mailto:your_email@domain.com">
+            <span class="en">Contact via Email</span>
             <span class="ru">Для обратной связи со мной</span>
         </a>
     </footer>
@@ -365,4 +374,4 @@
     </script>
 </body>
 </html>
-Заменяй файлы в GitHub — изображения теперь гарантированно откроются, и на обеих страницах будет полная навигация! 🚀
+*Не забудь подставить свою почту вместо `your_email@domain.com` в теге `href="mailto:..."`!* 💡
