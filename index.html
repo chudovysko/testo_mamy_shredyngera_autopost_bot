@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>chudovysko — Art & Code Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0d0f12;
             --card-bg: #15181e;
             --card-border: #242933;
-            --accent-purple: #8b5cf6;
-            --accent-blue: #3b82f6;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
@@ -31,55 +32,63 @@
             margin: 0 auto;
         }
 
-        /* Управление отображением языков */
+        /* Переключение языков */
         body.lang-en .ru { display: none; }
         body.lang-ru .en { display: none; }
 
+        /* Шапка с фоном кишк.png */
         header {
+            position: relative;
+            padding: 40px 28px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 32px;
+            background-image: linear-gradient(rgba(13, 15, 18, 0.78), rgba(13, 15, 18, 0.88)), url('images/кишк.png');
+            background-size: cover;
+            background-position: center;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 24px 28px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-            margin-bottom: 28px;
+            align-items: flex-start;
+            overflow: hidden;
         }
 
         .header-title h1 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 700;
             letter-spacing: -0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            color: #ffffff;
         }
 
         .subtitle {
-            color: var(--text-muted);
+            color: #d1d5db;
             font-size: 0.95rem;
         }
 
+        /* Кнопка переключения языка */
         .lang-btn {
-            background: #1c2029;
+            background: rgba(21, 24, 30, 0.85);
             color: var(--text-main);
-            border: 1px solid var(--card-border);
+            border: 1px solid #3b4252;
             padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
             transition: all 0.2s ease;
         }
 
         .lang-btn:hover {
-            border-color: var(--accent-purple);
-            color: var(--accent-purple);
+            border-color: #d9b84a;
+            color: #d9b84a;
         }
 
         .bio-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-left: 3px solid var(--accent-purple);
+            border-left: 3px solid #d9b84a;
             padding: 28px;
             border-radius: 12px;
             margin-bottom: 32px;
@@ -93,152 +102,121 @@
             margin-bottom: 0;
         }
 
-        .gallery-section {
-            margin-bottom: 36px;
-        }
-
-        .section-title {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 600;
-        }
-
-        .gallery-scroll {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            padding-bottom: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--card-border) transparent;
-        }
-
-        .gallery-banner {
-            min-width: 320px;
+        /* Баннеры-разделители 3:1 */
+        .banner-divider {
+            width: 100%;
             aspect-ratio: 3 / 1;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--card-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            flex-shrink: 0;
             background-size: cover;
             background-position: center;
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.2s ease;
+            margin-bottom: 32px;
         }
 
-        .gallery-banner::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-        }
-
-        .gallery-banner span {
-            position: relative;
-            z-index: 1;
-            letter-spacing: 0.5px;
-        }
-
-        .gallery-banner:hover {
-            border-color: var(--accent-purple);
-        }
-
-        .grid-section {
+        /* Сетка соцсетей с градиентным переходом */
+        .social-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            margin-bottom: 36px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
         }
 
         .social-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 18px 20px;
-            border-radius: 10px;
+            border-radius: 12px;
+            padding: 22px 16px;
             text-decoration: none;
-            color: var(--text-main);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            justify-content: space-between;
-            transition: background 0.2s, border-color 0.2s;
         }
 
         .social-card:hover {
-            background: #1c2029;
-            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .social-info h3 {
-            font-size: 1rem;
-            font-weight: 600;
+        /* Округлый шрифт для названий соцсетей */
+        .social-card h3 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
         }
 
-        .social-info p {
+        .social-card p {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            opacity: 0.9;
         }
 
-        .social-arrow {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+        /* Градиентные оттенки желтого/коричневого с тёмным текстом для читаемости */
+        .card-1 {
+            background: linear-gradient(135deg, #3d2817, #4a321e);
+            color: #f3f4f6;
         }
 
-        .project-section {
+        .card-2 {
+            background: linear-gradient(135deg, #54401a, #634d1e);
+            color: #f3f4f6;
+        }
+
+        .card-3 {
+            background: linear-gradient(135deg, #70561c, #80641e);
+            color: #ffffff;
+        }
+
+        .card-4 {
+            background: linear-gradient(135deg, #91741e, #a38422);
+            color: #120e06;
+        }
+
+        .card-5 {
+            background: linear-gradient(135deg, #b89626, #cca72c);
+            color: #120e06;
+        }
+
+        .card-6 {
+            background: linear-gradient(135deg, #e3c354, #edd16b);
+            color: #120e06;
+        }
+
+        /* Ссылка на отдельную страницу приложения */
+        .app-link-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 12px;
-            padding: 28px;
-            margin-bottom: 36px;
-        }
-
-        .project-header {
+            padding: 24px 28px;
+            text-decoration: none;
+            color: var(--text-main);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-            gap: 8px;
+            margin-bottom: 32px;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .badge {
-            background: rgba(139, 92, 246, 0.12);
-            color: var(--accent-purple);
-            padding: 4px 10px;
-            border-radius: 16px;
-            font-size: 0.78rem;
-            font-weight: 600;
+        .app-link-card:hover {
+            border-color: #d9b84a;
+            background: #1a1e26;
         }
 
-        .privacy-box {
-            background: #0f1115;
-            border: 1px solid var(--card-border);
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
+        .app-link-info h2 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .app-link-info p {
             font-size: 0.88rem;
             color: var(--text-muted);
         }
 
-        .privacy-box h3 {
-            color: #fff;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .privacy-box p {
-            margin-bottom: 8px;
-        }
-
-        .privacy-box p:last-child {
-            margin-bottom: 0;
+        .app-arrow {
+            font-size: 1.2rem;
+            color: #d9b84a;
         }
 
         footer {
@@ -264,7 +242,6 @@
     </header>
 
     <section class="bio-card">
-        <!-- English Bio -->
         <div class="en">
             <p>Hey! chudovysko here — head host of the Schrödinger's Mom's Dough project.</p>
             <p>I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</p>
@@ -281,7 +258,6 @@
             <p>Enjoy.</p>
         </div>
 
-        <!-- Russian Bio -->
         <div class="ru">
             <p>Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</p>
             <p>Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</p>
@@ -299,120 +275,72 @@
         </div>
     </section>
 
-    <section class="gallery-section">
-        <div class="section-title">
-            <span class="en">Gallery & Workflows</span>
-            <span class="ru">Галерея и Процесс</span>
-        </div>
-        <div class="gallery-scroll">
-            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/кишк.png');">
-                <span>
-                    <span class="en">Illustrations & Graphics</span>
-                    <span class="ru">Иллюстрации и Графика</span>
-                </span>
-            </div>
-            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/кишка_с_кляне.png');">
-                <span>
-                    <span class="en">AutoPosterApp Python Bot</span>
-                    <span class="ru">AutoPosterApp Python Bot</span>
-                </span>
-            </div>
-            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/люмиа_дженна_и_франка_копия.png');">
-                <span>
-                    <span class="en">Step-by-step Art Process</span>
-                    <span class="ru">Поэтапный Арт-процесс</span>
-                </span>
-            </div>
-        </div>
-    </section>
+    <!-- Первый баннер 3:1 (кишка с кляне.png) -->
+    <div class="banner-divider" style="background-image: url('images/кишка_с_кляне.png');"></div>
 
-    <section class="grid-section">
-        <a href="https://t.me/your_telegram" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>Telegram</h3>
-                <p>
-                    <span class="en">Art channel & dev logs</span>
-                    <span class="ru">Арт-канал и dev-дневники</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+    <!-- Сетка соцсетей -->
+    <section class="social-grid">
+        <a href="https://t.me/your_telegram" class="social-card card-1" target="_blank">
+            <h3>Telegram</h3>
+            <p>
+                <span class="en">Art channel & dev logs</span>
+                <span class="ru">Арт-канал и dev-дневники</span>
+            </p>
         </a>
-        <a href="[suspicious link removed]" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>Bluesky</h3>
-                <p>
-                    <span class="en">Posts via AT Protocol</span>
-                    <span class="ru">Посты через AT Protocol</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+        <a href="[suspicious link removed]" class="social-card card-2" target="_blank">
+            <h3>Bluesky</h3>
+            <p>
+                <span class="en">Posts via AT Protocol</span>
+                <span class="ru">Посты через AT Protocol</span>
+            </p>
         </a>
-        <a href="https://your_blog.tumblr.com" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>Tumblr</h3>
-                <p>
-                    <span class="en">Markdown art feed</span>
-                    <span class="ru">Галерея в формате Markdown</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+        <a href="https://your_blog.tumblr.com" class="social-card card-3" target="_blank">
+            <h3>Tumblr</h3>
+            <p>
+                <span class="en">Markdown art feed</span>
+                <span class="ru">Галерея в формате Markdown</span>
+            </p>
         </a>
-        <a href="https://discord.gg/your_invite" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>Discord</h3>
-                <p>
-                    <span class="en">Community & Webhooks</span>
-                    <span class="ru">Сообщество и Webhooks</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+        <a href="https://discord.gg/your_invite" class="social-card card-4" target="_blank">
+            <h3>Discord</h3>
+            <p>
+                <span class="en">Community & Webhooks</span>
+                <span class="ru">Сообщество и Webhooks</span>
+            </p>
         </a>
-        <a href="https://pinterest.com/your_profile" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>Pinterest</h3>
-                <p>
-                    <span class="en">Carousels & Pins</span>
-                    <span class="ru">Арт-карусели и пины</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+        <a href="https://pinterest.com/your_profile" class="social-card card-5" target="_blank">
+            <h3>Pinterest</h3>
+            <p>
+                <span class="en">Carousels & Pins</span>
+                <span class="ru">Арт-карусели и пины</span>
+            </p>
         </a>
-        <a href="[suspicious link removed]" class="social-card" target="_blank">
-            <div class="social-info">
-                <h3>GitHub</h3>
-                <p>
-                    <span class="en">AutoPosterApp repository</span>
-                    <span class="ru">Код проекта AutoPosterApp</span>
-                </p>
-            </div>
-            <span class="social-arrow">↗</span>
+        <a href="[suspicious link removed]" class="social-card card-6" target="_blank">
+            <h3>GitHub</h3>
+            <p>
+                <span class="en">AutoPosterApp repository</span>
+                <span class="ru">Код проекта AutoPosterApp</span>
+            </p>
         </a>
     </section>
 
-    <section class="project-section">
-        <div class="project-header">
-            <h2>AutoPosterApp Project</h2>
-            <span class="badge">Python 3.12 | REST & OAuth</span>
-        </div>
-        <p style="color: var(--text-muted); font-size: 0.92rem;">
-            <span class="en">Modular multi-posting automation system for distributing digital artwork across social networks with MD5 deduplication.</span>
-            <span class="ru">Модульная система мультипостинга для автоматической дистрибуции арт-контента в соцсетях с проверкой повторов по MD5-хэшам.</span>
-        </p>
+    <!-- Второй баннер 3:1 (люмиа дженна и франка копия.png) -->
+    <div class="banner-divider" style="background-image: url('images/люмиа_дженна_и_франка_копия.png');"></div>
 
-        <div class="privacy-box" id="privacy">
-            <h3>Privacy Policy & Terms</h3>
-            <div class="en">
-                <p><strong>1. Token Security:</strong> All API keys, tokens, and Webhook URLs are stored exclusively on the owner's local machine in settings.py.</p>
-                <p><strong>2. User Data:</strong> The application does not collect, store, or transmit personal data of third parties or platform followers.</p>
-                <p><strong>3. API Requests:</strong> Requests are dispatched directly to official platform endpoints solely for author media publishing.</p>
-            </div>
-            <div class="ru">
-                <p><strong>1. Хранение токенов:</strong> Все API-ключи, токены и Webhook URL хранятся исключительно локально на ПК владельца в файле конфигурации settings.py.</p>
-                <p><strong>2. Персональные данные:</strong> Бот не собирает, не хранит и не передаёт личные данные третьих лиц или подписчиков платформ.</p>
-                <p><strong>3. API Взаимодействие:</strong> Запросы отправляются напрямую к официальным эндпоинтам сетей только для публикации медиа-контента автора.</p>
-            </div>
+    <!-- Карточка перехода на отдельную страницу AutoPosterApp -->
+    <a href="app.html" class="app-link-card">
+        <div class="app-link-info">
+            <h2>
+                <span class="en">AutoPosterApp — Technical Details & Privacy Policy</span>
+                <span class="ru">AutoPosterApp — Описание проекта и Privacy Policy</span>
+            </h2>
+            <p>
+                <span class="en">Architecture, API integration specs, and Terms for Discord & Pinterest verification</span>
+                <span class="ru">Архитектура, спецификации интеграции и юридические разделы для верификации</span>
+            </p>
         </div>
-    </section>
+        <div class="app-arrow">➔</div>
+    </a>
 
     <footer>
         <p>© 2026 chudovysko (Schrödinger's Mom's Dough). All rights reserved.</p>
@@ -435,6 +363,3 @@
     </script>
 </body>
 </html>
-
-
-🖼 Если потребуется подкорректировать кадрирование конкретного баннера под картинку, скажи — поправим `background-position` для каждого слайда отдельно!
