@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>chudovysko | Art & Code Hub</title>
+    <title>chudovysko — Art & Code Hub</title>
     <style>
         :root {
             --bg-color: #0d0f12;
@@ -31,25 +31,49 @@
             margin: 0 auto;
         }
 
+        /* Управление отображением языков */
+        body.lang-en .ru { display: none; }
+        body.lang-ru .en { display: none; }
+
         header {
-            text-align: left;
-            padding: 32px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 28px;
             background: var(--card-bg);
             border-radius: 12px;
             border: 1px solid var(--card-border);
             margin-bottom: 28px;
         }
 
-        h1 {
-            font-size: 2.2rem;
+        .header-title h1 {
+            font-size: 2rem;
             font-weight: 700;
             letter-spacing: -0.5px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .subtitle {
             color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .lang-btn {
+            background: #1c2029;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
         }
 
         .bio-card {
@@ -74,11 +98,11 @@
         }
 
         .section-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
             margin-bottom: 14px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             font-weight: 600;
         }
 
@@ -92,8 +116,8 @@
         }
 
         .gallery-banner {
-            min-width: 300px;
-            height: 130px;
+            min-width: 320px;
+            aspect-ratio: 3 / 1;
             border-radius: 10px;
             border: 1px solid var(--card-border);
             display: flex;
@@ -101,9 +125,26 @@
             justify-content: center;
             color: #fff;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
             transition: border-color 0.2s ease;
+        }
+
+        .gallery-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .gallery-banner span {
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
         }
 
         .gallery-banner:hover {
@@ -209,40 +250,78 @@
         }
     </style>
 </head>
-<body>
+<body class="lang-en">
 
     <header>
-        <h1>chudovysko</h1>
-        <div class="subtitle">Тесто Мамы Шрёдингера | Art & Python Development</div>
+        <div class="header-title">
+            <h1>chudovysko</h1>
+            <div class="subtitle">
+                <span class="en">Schrödinger's Mom's Dough — Art & Python Development</span>
+                <span class="ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
+            </div>
+        </div>
+        <button class="lang-btn" id="lang-btn" onclick="toggleLanguage()">EN / RU</button>
     </header>
 
     <section class="bio-card">
-        <p>Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</p>
-        <p>Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</p>
-        <p><strong>Чем я занимаюсь?</strong><br>
-        <strong>Рисую:</strong> цифровые иллюстрации, поэтапные процессы и "арт-карусели", чем бы эта бесовщина не была.<br>
-        <strong>Кодю:</strong> прямо сейчас пишу бота с поддержкой архитектуры кроссплатформенных сервисов — это мой главный проект на данный момент.</p>
-        <p><strong>Вашему вниманию!</strong><br>
-        <strong>AutoPosterApp</strong>, который в один клик рассылает контент на 5+ (цифра еще может поменяться к концу проекта) площадок с умной дедупликацией по MD5 и оптимизацией файлов на лету.</p>
-        <p>Зацепило? Меня прям затянуло.</p>
-        <p>А теперь немножко про сам "сайт" — эта страница, это мой единый хаб. То есть?<br>
-        Здесь собраны прямые ссылки на все мои арт-галереи, исходники на GitHub, а также технические и юридические страницы (Privacy Policy & Terms) для верификации моих приложений.</p>
-        <p>Добро пожаловать.<br>
-        Кликайте по ссылкам. Смотрите. Подписывайтесь.</p>
-        <p>Энжой.</p>
+        <!-- English Bio -->
+        <div class="en">
+            <p>Hey! chudovysko here — head host of the Schrödinger's Mom's Dough project.</p>
+            <p>I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</p>
+            <p><strong>What do I do?</strong><br>
+            <strong>Drawing:</strong> digital illustrations, step-by-step processes, and "art carousels", whatever that madness is.<br>
+            <strong>Coding:</strong> right now I'm building a bot architecture supporting cross-platform automation — that's my main focus at the moment.</p>
+            <p><strong>Behold!</strong><br>
+            <strong>AutoPosterApp</strong>, which distributes content across 5+ (the count might change by project end) platforms in one click, complete with smart MD5 deduplication and on-the-fly file optimization.</p>
+            <p>Hooked? I'm completely sucked in.</p>
+            <p>Now a bit about this "site" — this page is my unified hub. Meaning?<br>
+            Here you'll find direct links to all my art galleries, GitHub sources, as well as technical and legal pages (Privacy Policy & Terms) for app verification.</p>
+            <p>Welcome.<br>
+            Click the links. Explore. Subscribe.</p>
+            <p>Enjoy.</p>
+        </div>
+
+        <!-- Russian Bio -->
+        <div class="ru">
+            <p>Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</p>
+            <p>Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</p>
+            <p><strong>Чем я занимаюсь?</strong><br>
+            <strong>Рисую:</strong> цифровые иллюстрации, поэтапные процессы и "арт-карусели", чем бы эта бесовщина не была.<br>
+            <strong>Кодю:</strong> прямо сейчас пишу бота с поддержкой архитектуры кроссплатформенных сервисов — это мой главный проект на данный момент.</p>
+            <p><strong>Вашему вниманию!</strong><br>
+            <strong>AutoPosterApp</strong>, который в один клик рассылает контент на 5+ (цифра еще может поменяться к концу проекта) площадок с умной дедупликацией по MD5 и оптимизацией файлов на лету.</p>
+            <p>Зацепило? Меня прям затянуло.</p>
+            <p>А теперь немножко про сам "сайт" — эта страница, это мой единый хаб. То есть?<br>
+            Здесь собраны прямые ссылки на все мои арт-галереи, исходники на GitHub, а также технические и юридические страницы (Privacy Policy & Terms) для верификации моих приложений.</p>
+            <p>Добро пожаловать.<br>
+            Кликайте по ссылкам. Смотрите. Подписывайтесь.</p>
+            <p>Энжой.</p>
+        </div>
     </section>
 
     <section class="gallery-section">
-        <div class="section-title">Галерея & Процесс</div>
+        <div class="section-title">
+            <span class="en">Gallery & Workflows</span>
+            <span class="ru">Галерея и Процесс</span>
+        </div>
         <div class="gallery-scroll">
-            <div class="gallery-banner" style="background: linear-gradient(135deg, #1b1938, #2a1638);">
-                <span>Иллюстрации & Графика</span>
+            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/кишк.png');">
+                <span>
+                    <span class="en">Illustrations & Graphics</span>
+                    <span class="ru">Иллюстрации и Графика</span>
+                </span>
             </div>
-            <div class="gallery-banner" style="background: linear-gradient(135deg, #131a29, #1c2638);">
-                <span>AutoPosterApp Python Bot</span>
+            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/кишка_с_кляне.png');">
+                <span>
+                    <span class="en">AutoPosterApp Python Bot</span>
+                    <span class="ru">AutoPosterApp Python Bot</span>
+                </span>
             </div>
-            <div class="gallery-banner" style="background: linear-gradient(135deg, #1f1a17, #2c2520);">
-                <span>Поэтапные Арт-процессы</span>
+            <div class="gallery-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/люмиа_дженна_и_франка_копия.png');">
+                <span>
+                    <span class="en">Step-by-step Art Process</span>
+                    <span class="ru">Поэтапный Арт-процесс</span>
+                </span>
             </div>
         </div>
     </section>
@@ -251,42 +330,60 @@
         <a href="https://t.me/your_telegram" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>Telegram</h3>
-                <p>Арт-канал и dev-дневники</p>
+                <p>
+                    <span class="en">Art channel & dev logs</span>
+                    <span class="ru">Арт-канал и dev-дневники</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
         <a href="[suspicious link removed]" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>Bluesky</h3>
-                <p>Посты через AT Protocol</p>
+                <p>
+                    <span class="en">Posts via AT Protocol</span>
+                    <span class="ru">Посты через AT Protocol</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
         <a href="https://your_blog.tumblr.com" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>Tumblr</h3>
-                <p>Галерея в формате Markdown</p>
+                <p>
+                    <span class="en">Markdown art feed</span>
+                    <span class="ru">Галерея в формате Markdown</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
         <a href="https://discord.gg/your_invite" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>Discord</h3>
-                <p>Сообщество & Webhooks</p>
+                <p>
+                    <span class="en">Community & Webhooks</span>
+                    <span class="ru">Сообщество и Webhooks</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
         <a href="https://pinterest.com/your_profile" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>Pinterest</h3>
-                <p>Арт-карусели и пины</p>
+                <p>
+                    <span class="en">Carousels & Pins</span>
+                    <span class="ru">Арт-карусели и пины</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
         <a href="[suspicious link removed]" class="social-card" target="_blank">
             <div class="social-info">
                 <h3>GitHub</h3>
-                <p>Код проекта AutoPosterApp</p>
+                <p>
+                    <span class="en">AutoPosterApp repository</span>
+                    <span class="ru">Код проекта AutoPosterApp</span>
+                </p>
             </div>
             <span class="social-arrow">↗</span>
         </a>
@@ -294,22 +391,50 @@
 
     <section class="project-section">
         <div class="project-header">
-            <h2>Проект AutoPosterApp</h2>
+            <h2>AutoPosterApp Project</h2>
             <span class="badge">Python 3.12 | REST & OAuth</span>
         </div>
-        <p style="color: var(--text-muted); font-size: 0.92rem;">Модульная система мультипостинга для автоматической дистрибуции арт-контента в соцсетях с проверкой повторов по MD5-хэшам.</p>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+            <span class="en">Modular multi-posting automation system for distributing digital artwork across social networks with MD5 deduplication.</span>
+            <span class="ru">Модульная система мультипостинга для автоматической дистрибуции арт-контента в соцсетях с проверкой повторов по MD5-хэшам.</span>
+        </p>
 
         <div class="privacy-box" id="privacy">
             <h3>Privacy Policy & Terms</h3>
-            <p><strong>1. Хранение токенов:</strong> Все API-ключи, токены и Webhook URL хранятся исключительно локально на ПК владельца в файле конфигурации settings.py.</p>
-            <p><strong>2. Персональные данные:</strong> Бот не собирает, не хранит и не передаёт личные данные третьих лиц или подписчиков платформ.</p>
-            <p><strong>3. API Взаимодействие:</strong> Запросы отправляются напрямую к официальным эндпоинтам сетей только для публикации медиа-контента автора.</p>
+            <div class="en">
+                <p><strong>1. Token Security:</strong> All API keys, tokens, and Webhook URLs are stored exclusively on the owner's local machine in settings.py.</p>
+                <p><strong>2. User Data:</strong> The application does not collect, store, or transmit personal data of third parties or platform followers.</p>
+                <p><strong>3. API Requests:</strong> Requests are dispatched directly to official platform endpoints solely for author media publishing.</p>
+            </div>
+            <div class="ru">
+                <p><strong>1. Хранение токенов:</strong> Все API-ключи, токены и Webhook URL хранятся исключительно локально на ПК владельца в файле конфигурации settings.py.</p>
+                <p><strong>2. Персональные данные:</strong> Бот не собирает, не хранит и не передаёт личные данные третьих лиц или подписчиков платформ.</p>
+                <p><strong>3. API Взаимодействие:</strong> Запросы отправляются напрямую к официальным эндпоинтам сетей только для публикации медиа-контента автора.</p>
+            </div>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 chudovysko (Тесто Мамы Шрёдингера). All rights reserved.</p>
+        <p>© 2026 chudovysko (Schrödinger's Mom's Dough). All rights reserved.</p>
     </footer>
 
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const btn = document.getElementById('lang-btn');
+            if (body.classList.contains('lang-en')) {
+                body.classList.remove('lang-en');
+                body.classList.add('lang-ru');
+                btn.innerText = 'RU / EN';
+            } else {
+                body.classList.remove('lang-ru');
+                body.classList.add('lang-en');
+                btn.innerText = 'EN / RU';
+            }
+        }
+    </script>
 </body>
 </html>
+
+
+🖼 Если потребуется подкорректировать кадрирование конкретного баннера под картинку, скажи — поправим `background-position` для каждого слайда отдельно!
