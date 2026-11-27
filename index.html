@@ -12,6 +12,7 @@
             --bg-color: #0d0f12;
             --card-bg: #15181e;
             --card-border: #242933;
+            --accent-yellow: #f59e0b;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
@@ -32,11 +33,9 @@
             margin: 0 auto;
         }
 
-        /* Переключатель языков */
         body.lang-en .ru { display: none; }
         body.lang-ru .en { display: none; }
 
-        /* Шапка с фоном кишк.png */
         header {
             position: relative;
             padding: 44px 28px;
@@ -64,7 +63,6 @@
             font-size: 0.95rem;
         }
 
-        /* Кнопка переключения языка */
         .lang-btn {
             background: rgba(21, 24, 30, 0.85);
             color: #ffffff;
@@ -80,15 +78,14 @@
         }
 
         .lang-btn:hover {
-            border-color: #f59e0b;
-            color: #f59e0b;
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
         }
 
-        /* Пост-визитка Обо мне */
         .bio-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-left: 4px solid #f59e0b;
+            border-left: 4px solid var(--accent-yellow);
             padding: 28px;
             border-radius: 12px;
             margin-bottom: 32px;
@@ -102,7 +99,6 @@
             margin-bottom: 0;
         }
 
-        /* Кадрирование картинок-баннеров в 3:1 */
         .banner-img {
             width: 100%;
             aspect-ratio: 3 / 1;
@@ -113,7 +109,6 @@
             display: block;
         }
 
-        /* Сетка соцсетей */
         .social-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -139,9 +134,8 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
-        /* Округлый толстый шрифт для названий соцсетей */
         .social-card h3 {
-            font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+            font-family: 'Nunito', system-ui, sans-serif;
             font-weight: 900;
             font-size: 1.25rem;
             margin-bottom: 6px;
@@ -156,7 +150,6 @@
             opacity: 0.9;
         }
 
-        /* Разные оттенки желтого/янтарного для каждого блока */
         .card-1 { background: linear-gradient(135deg, #d97706, #b45309); }
         .card-2 { background: linear-gradient(135deg, #f59e0b, #d97706); }
         .card-3 { background: linear-gradient(135deg, #eab308, #ca8a04); }
@@ -164,7 +157,6 @@
         .card-5 { background: linear-gradient(135deg, #fde047, #facc15); }
         .card-6 { background: linear-gradient(135deg, #fef08a, #fde047); }
 
-        /* Кнопка-карточка перехода на страницу приложения AutoPosterApp */
         .app-link-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -180,7 +172,7 @@
         }
 
         .app-link-card:hover {
-            border-color: #f59e0b;
+            border-color: var(--accent-yellow);
             background: #1a1e26;
         }
 
@@ -197,20 +189,36 @@
 
         .app-arrow {
             font-size: 1.3rem;
-            color: #f59e0b;
+            color: var(--accent-yellow);
         }
 
         footer {
             text-align: center;
             padding: 24px 0;
             color: var(--text-muted);
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         footer a {
-            color: #f59e0b;
+            color: var(--accent-yellow);
             text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-sep {
+            color: var(--card-border);
         }
     </style>
 </head>
@@ -227,7 +235,6 @@
         <button class="lang-btn" id="lang-btn" onclick="toggleLanguage()">EN / RU</button>
     </header>
 
-    <!-- Пост-визитка Обо мне -->
     <section class="bio-card">
         <div class="en">
             <p>Hey! chudovysko here — head host of the Schrödinger's Mom's Dough project.</p>
@@ -262,10 +269,9 @@
         </div>
     </section>
 
-    <!-- Первое кадрированное фото 3:1 -->
-    <img src="кишка с кляне.png" alt="Artwork Divider" class="banner-img">
+    <!-- Первое кадрированное фото 3:1 с экранированным именем -->
+    <img src="кишка%20с%20кляне.png" alt="Artwork Banner 1" class="banner-img">
 
-    <!-- Сетка соцсетей с разными оттенками желтого -->
     <section class="social-grid">
         <a href="https://t.me/your_telegram" class="social-card card-1" target="_blank">
             <h3>Telegram</h3>
@@ -311,26 +317,35 @@
         </a>
     </section>
 
-    <!-- Второе кадрированное фото 3:1 -->
-    <img src="люмиа дженна и франка копия.png" alt="Artwork Divider" class="banner-img">
+    <!-- Второе кадрированное фото 3:1 с экранированным именем -->
+    <img src="люмиа%20дженна%20и%20франка%20копия.png" alt="Artwork Banner 2" class="banner-img">
 
-    <!-- Переход на отдельную страницу приложения -->
     <a href="app.html" class="app-link-card">
         <div class="app-link-info">
             <h2>
-                <span class="en">AutoPosterApp — Project Details & Privacy Policy</span>
-                <span class="ru">AutoPosterApp — Описание проекта и Privacy Policy</span>
+                <span class="en">AutoPosterApp — Project Overview</span>
+                <span class="ru">AutoPosterApp — Описание проекта</span>
             </h2>
             <p>
-                <span class="en">Architecture, features, and official documentation for Pinterest & Discord verification</span>
-                <span class="ru">Архитектура, функционал и документация для верификации приложений</span>
+                <span class="en">Architecture, features, and official documentation</span>
+                <span class="ru">Архитектура, функционал и техническая документация</span>
             </p>
         </div>
         <div class="app-arrow">➔</div>
     </a>
 
     <footer>
-        <p>© 2026 chudovysko (Schrödinger's Mom's Dough). All rights reserved. | <a href="app.html#privacy">Privacy Policy</a></p>
+        <span>© 2026 chudovysko (Schrödinger's Mom's Dough)</span>
+        <span class="footer-sep">•</span>
+        <a href="privacy.html" target="_blank">
+            <span class="en">Privacy Policy & Terms</span>
+            <span class="ru">Политика Конфиденциальности</span>
+        </a>
+        <span class="footer-sep">•</span>
+        <a href="https://t.me/your_telegram" target="_blank">
+            <span class="en">Contact & Feedback</span>
+            <span class="ru">Для обратной связи со мной</span>
+        </a>
     </footer>
 
     <script>
@@ -350,3 +365,4 @@
     </script>
 </body>
 </html>
+Заменяй файлы в GitHub — изображения теперь гарантированно откроются, и на обеих страницах будет полная навигация! 🚀
