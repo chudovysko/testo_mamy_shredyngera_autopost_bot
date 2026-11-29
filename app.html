@@ -14,6 +14,7 @@
             --text-color: #e6e4df;
             --amber-yellow: #d4a359;
             --amber-hover: #e5b36a;
+            --amber-bg: rgba(212, 163, 89, 0.18);
             --ivory: #f5f5f0;
         }
 
@@ -35,15 +36,14 @@
 
         header {
             position: relative;
-            padding: 2.2rem 1.5rem 1.2rem;
+            padding: 1.2rem 1.5rem 0.5rem;
             text-align: center;
             background: #121212;
         }
 
-        /* Кнопка Вернуться назад слева */
         .back-link-top {
             position: absolute;
-            top: 1.2rem;
+            top: 1rem;
             left: 1.5rem;
             color: var(--amber-yellow);
             text-decoration: none;
@@ -58,10 +58,9 @@
             text-decoration: underline;
         }
 
-        /* Кнопки переключения языка справа */
         .lang-switch {
             position: absolute;
-            top: 1.2rem;
+            top: 1rem;
             right: 1.5rem;
             display: flex;
             gap: 0.4rem;
@@ -72,7 +71,7 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(212, 163, 89, 0.4);
             color: var(--ivory);
-            padding: 0.35rem 0.8rem;
+            padding: 0.3rem 0.75rem;
             font-family: 'Alegreya', serif;
             font-size: 0.95rem;
             cursor: pointer;
@@ -87,37 +86,56 @@
             font-weight: bold;
         }
 
-        .nickname {
-            font-family: 'Rakkas', cursive;
-            font-size: 3.5rem;
-            color: var(--amber-yellow);
-            line-height: 1.1;
+        /* Баннер 1 (3:1) — подложка для заголовка AutoPosterApp */
+        .title-banner {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0.8rem auto 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            aspect-ratio: 3 / 1;
+            background-image: url('баннер 1.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: inset 0 0 70px rgba(0,0,0,0.6);
         }
 
-        .tagline {
+        .title-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.45);
+            z-index: 1;
+        }
+
+        .title-banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-title {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            font-size: 2.3rem;
+            color: var(--amber-yellow);
+            line-height: 1.2;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.85);
+        }
+
+        .app-sub {
             font-family: 'PT Serif', serif;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             color: var(--ivory);
             margin-top: 0.4rem;
             opacity: 0.95;
-        }
-
-        /* Баннер 3 (3:1) на 2 странице */
-        .banner-cover {
-            width: 100%;
-            max-width: 1000px;
-            margin: 1.2rem auto 2rem;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(212, 163, 89, 0.3);
-            aspect-ratio: 3 / 1;
-        }
-
-        .banner-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
         }
 
         main {
@@ -128,45 +146,41 @@
             width: 100%;
         }
 
-        h1, h2, h3 {
+        h2 {
             font-family: 'Vollkorn', serif;
             font-weight: 900;
             color: var(--amber-yellow);
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: 2.3rem;
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        h2 {
             font-size: 1.7rem;
             border-bottom: 1px solid rgba(212, 163, 89, 0.3);
             padding-bottom: 0.4rem;
             margin-top: 2rem;
+            margin-bottom: 1rem;
         }
 
-        .app-hero-box {
-            display: flex;
-            align-items: center;
-            gap: 1.8rem;
-            background: var(--card-bg);
-            border: 1px solid rgba(212, 163, 89, 0.35);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
+        /* Компактный блок описания AutoPosterApp v1.0 с янтарным фоном без иконки */
+        .app-desc-box {
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-yellow);
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 1.8rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .app-icon {
-            width: 110px;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 14px;
-            border: 3px solid var(--amber-yellow);
-            box-shadow: 0 0 15px rgba(212, 163, 89, 0.3);
-            flex-shrink: 0;
+        .app-desc-title {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--amber-yellow);
+            margin-bottom: 0.4rem;
+        }
+
+        .app-desc-text {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: var(--text-color);
         }
 
         .feature-list {
@@ -189,7 +203,7 @@
             color: var(--amber-yellow);
         }
 
-        /* Колонтитул (Footer) */
+        /* Колонтитул */
         footer {
             background-color: #0a0a0a;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -235,29 +249,30 @@
             <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
             <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <div class="nickname">chudovysko</div>
-        <div class="tagline">
-            <span class="lang-ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
-            <span class="lang-en" style="display:none;">Testo Mamy Shredyngerah — Art & Python Development</span>
-        </div>
     </header>
 
-    <!-- Баннер 3 (3:1) на странице 2 -->
-    <div class="banner-cover">
-        <img src="баннер 3.png" alt="AutoPosterApp Cover Banner 3">
+    <!-- Баннер 1 (3:1) — подложка для заголовка AutoPosterApp -->
+    <div class="title-banner">
+        <div class="title-banner-overlay"></div>
+        <div class="title-banner-content">
+            <div class="app-title">
+                <span class="lang-ru">AutoPosterApp — Архитектура и спецификации</span>
+                <span class="lang-en" style="display:none;">AutoPosterApp — Architecture & Tech Specs</span>
+            </div>
+            <div class="app-sub">
+                <span class="lang-ru">Кроссплатформенное приложение в разработке</span>
+                <span class="lang-en" style="display:none;">Cross-platform app in development</span>
+            </div>
+        </div>
     </div>
 
     <main>
-        <h1>AutoPosterApp — Architecture & Tech Specs</h1>
-
-        <div class="app-hero-box">
-            <img src="кишк.png" alt="AutoPosterApp Icon" class="app-icon">
-            <div>
-                <h3>AutoPosterApp v1.0</h3>
-                <p>
-                    <span class="lang-ru">Автоматизированный модульный Python-конвейер для мультипостинга цифровых артов и поэтапных материалов на 5 подключенных платформ в один клик.</span>
-                    <span class="lang-en" style="display:none;">Automated modular Python pipeline for one-click cross-publishing of digital artwork and process stages across 5 connected platforms.</span>
-                </p>
+        <!-- Компактный блок AutoPosterApp v1.0 без иконки с янтарным фоном -->
+        <div class="app-desc-box">
+            <div class="app-desc-title">AutoPosterApp v1.0</div>
+            <div class="app-desc-text">
+                <span class="lang-ru">Автоматизированный модульный Python-конвейер для мультипостинга цифровых артов и поэтапных материалов на 5 подключенных платформ в один клик.</span>
+                <span class="lang-en" style="display:none;">Automated modular Python pipeline for one-click cross-publishing of digital artwork and process stages across 5 connected platforms.</span>
             </div>
         </div>
 
