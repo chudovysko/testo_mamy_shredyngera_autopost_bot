@@ -1,134 +1,429 @@
-```
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chudovysko | Hub & Art Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="[suspicious link removed]" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: rgba(26, 22, 18, 0.85);
+            --text-color: #e6e4df;
+            --amber-yellow: #d4a359;
+            --amber-hover: #e5b36a;
+            --amber-bg: rgba(212, 163, 89, 0.18);
+            --ivory: #f5f5f0;
+        }
 
-    
-    
-    
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link rel="stylesheet" />
-    
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'PT Serif', serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            position: relative;
+            padding: 1.2rem 1.5rem 0.5rem;
+            text-align: center;
+            background: #121212;
+        }
+
+        /* Языковой переключатель */
+        .lang-switch {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.4rem;
+            z-index: 10;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 163, 89, 0.4);
+            color: var(--ivory);
+            padding: 0.3rem 0.75rem;
+            font-family: 'Alegreya', serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--amber-yellow);
+            color: #121212;
+            border-color: var(--amber-yellow);
+            font-weight: bold;
+        }
+
+        /* Баннер 3 (3:1) — подложка для текста chudovysko */
+        .header-banner {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0.8rem auto 1.8rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            aspect-ratio: 3 / 1;
+            background-image: url('баннер 3.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: inset 0 0 80px rgba(0,0,0,0.65);
+        }
+
+        .header-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.4);
+            z-index: 1;
+        }
+
+        .header-banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .nickname {
+            font-family: 'Rakkas', cursive;
+            font-size: 3.6rem;
+            color: var(--amber-yellow);
+            line-height: 1.1;
+            letter-spacing: 1px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.85);
+        }
+
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-size: 1.15rem;
+            color: var(--ivory);
+            margin-top: 0.3rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        }
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            color: var(--amber-yellow);
+            margin-top: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 1px solid rgba(212, 163, 89, 0.3);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+        }
+
+        .intro-text p {
+            font-size: 1.08rem;
+            margin-bottom: 1.1rem;
+            color: var(--text-color);
+        }
+
+        /* Баннер 2 (3:1) — подложка для кнопок соцсетей */
+        .social-banner-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 2.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 3 / 1;
+            background-image: url('баннер 2.png');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+        }
+
+        .social-grid {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .social-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 163, 89, 0.55);
+            border-radius: 6px;
+            padding: 0.55rem 0.95rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--ivory);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 0.92rem;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            min-width: 130px;
+            max-width: 165px;
+            flex: 1 1 130px;
+        }
+
+        .social-card:hover {
+            background: var(--amber-yellow);
+            color: #121212;
+            border-color: var(--amber-yellow);
+        }
+
+        /* Компактная кнопка перехода на следующую страницу */
+        .nav-compact-box {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .nav-compact-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-yellow);
+            color: var(--amber-yellow);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-compact-btn:hover {
+            background: var(--amber-yellow);
+            color: #121212;
+            box-shadow: 0 0 12px rgba(212, 163, 89, 0.35);
+        }
+
+        .nav-btn-main {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            font-size: 1.15rem;
+        }
+
+        .nav-btn-sub {
+            font-family: 'PT Serif', serif;
+            font-size: 0.92rem;
+            opacity: 0.9;
+        }
+
+        .nav-compact-btn:hover .nav-btn-sub {
+            color: #121212;
+        }
+
+        /* Колонтитул */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.2rem 1rem;
+            text-align: center;
+            font-family: 'Alegreya', serif;
+            font-size: 0.98rem;
+            font-weight: 400;
+            color: var(--ivory);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--ivory);
+            text-decoration: none;
+            transition: color 0.25s ease, text-decoration 0.25s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--amber-yellow);
+            text-decoration: underline;
+        }
+
+        .footer-dot {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
     <header>
-        <div>
-            
-            
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
     </header>
 
-    
-    <div>
-        <div></div>
-        <div>
-            <div>chudovysko</div>
-            <div>
-                <span>Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
-                <span>Testo Mamy Schroedingera — Art &amp; Python Development</span>
+    <!-- Баннер 3 (3:1) — подложка для текста chudovysko и подзаголовка -->
+    <div class="header-banner">
+        <div class="header-banner-overlay"></div>
+        <div class="header-banner-content">
+            <div class="nickname">chudovysko</div>
+            <div class="tagline">
+                <span class="lang-ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
+                <span class="lang-en" style="display:none;">Testo Mamy Shredyngerah — Art & Python Development</span>
             </div>
         </div>
     </div>
 
     <main>
-        <section>
+        <section class="intro-text">
             <h2>
-                <span>Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</span>
-                <span>Hey! chudovysko here — head host of the Testo Mamy Shredyngerah project.</span>
+                <span class="lang-ru">Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</span>
+                <span class="lang-en" style="display:none;">Hey! chudovysko here — head host of the Testo Mamy Shredyngerah project.</span>
             </h2>
             
             <p>
-                <span>Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</span>
-                <span>I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</span>
+                <span class="lang-ru">Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</span>
+                <span class="lang-en" style="display:none;">I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</span>
             </p>
 
             <h3>
-                <span>Чем я занимаюсь?</span>
-                <span>What do I do?</span>
+                <span class="lang-ru">Чем я занимаюсь?</span>
+                <span class="lang-en" style="display:none;">What do I do?</span>
             </h3>
 
             <p>
-                <span><b>Рисую:</b> цифровые иллюстрации, поэтапные процессы и "арт-карусели", чем бы эта бесовщина не была.</span>
-                <span><b>Drawing:</b> digital illustrations, step-by-step processes, and "art carousels", whatever that madness is.</span>
+                <span class="lang-ru"><b>Рисую:</b> цифровые иллюстрации, поэтапные процессы и "арт-карусели", чем бы эта бесовщина не была.</span>
+                <span class="lang-en" style="display:none;"><b>Drawing:</b> digital illustrations, step-by-step processes, and "art carousels", whatever that madness is.</span>
             </p>
 
             <p>
-                <span><b>Кодю:</b> прямо сейчас пишу бота с поддержкой архитектуры кроссплатформенных сервисов — это мой главный проект на данный момент.</span>
-                <span><b>Coding:</b> right now I'm building a bot architecture supporting cross-platform automation — that's my main focus at the moment.</span>
+                <span class="lang-ru"><b>Кодю:</b> прямо сейчас пишу бота с поддержкой архитектуры кроссплатформенных сервисов — это мой главный проект на данный момент.</span>
+                <span class="lang-en" style="display:none;"><b>Coding:</b> right now I'm building a bot architecture supporting cross-platform automation — that's my main focus at the moment.</span>
             </p>
 
             <h3>
-                <span>Вашему вниманию!</span>
-                <span>Behold!</span>
+                <span class="lang-ru">Вашему вниманию!</span>
+                <span class="lang-en" style="display:none;">Behold!</span>
             </h3>
 
             <p>
-                <span><b>AutoPosterApp</b>, который в один клик рассылает контент на 5+ (цифра еще может поменяться к концу проекта) площадок с умной дедупликацией по MD5 и оптимизацией файлов на лету.</span>
-                <span><b>AutoPosterApp</b>, which distributes content across 5+ (the count might change by project end) platforms in one click, complete with smart MD5 deduplication and on-the-fly file optimization.</span>
+                <span class="lang-ru"><b>AutoPosterApp</b>, который в один клик рассылает контент на 5+ (цифра еще может поменяться к концу проекта) площадок с умной дедупликацией по MD5 и оптимизацией файлов на лету.</span>
+                <span class="lang-en" style="display:none;"><b>AutoPosterApp</b>, which distributes content across 5+ (the count might change by project end) platforms in one click, complete with smart MD5 deduplication and on-the-fly file optimization.</span>
             </p>
 
             <p>
-                <span>Зацепило? Меня прям затянуло.</span>
-                <span>Hooked? I'm completely sucked in.</span>
+                <span class="lang-ru">Зацепило? Меня прям затянуло.</span>
+                <span class="lang-en" style="display:none;">Hooked? I'm completely sucked in.</span>
             </p>
 
             <p>
-                <span>А теперь немножко про сам "сайт" — эта страница, это мой единый хаб. То есть?</span>
-                <span>Now a bit about this "site" — this page is my unified hub. Meaning?</span>
+                <span class="lang-ru">А теперь немножко про сам "сайт" — эта страница, это мой единый хаб. То есть?</span>
+                <span class="lang-en" style="display:none;">Now a bit about this "site" — this page is my unified hub. Meaning?</span>
             </p>
 
             <p>
-                <span>Здесь собраны прямые ссылки на все мои арт-галереи, исходники на GitHub, а также технические и юридические страницы (Privacy Policy &amp; Terms) для верификации моих приложений.</span>
-                <span>Here you'll find direct links to all my art galleries, GitHub sources, as well as technical and legal pages (Privacy Policy &amp; Terms) for app verification.</span>
+                <span class="lang-ru">Здесь собраны прямые ссылки на все мои арт-галереи, исходники на GitHub, а также технические и юридические страницы (Privacy Policy & Terms) для верификации моих приложений.</span>
+                <span class="lang-en" style="display:none;">Here you'll find direct links to all my art galleries, GitHub sources, as well as technical and legal pages (Privacy Policy & Terms) for app verification.</span>
             </p>
 
             <p>
-                <span><b>Добро пожаловать.</b><br />Кликайте по ссылкам. Смотрите. Подписывайтесь.</span>
-                <span><b>Welcome.</b><br />Click the links. Explore. Subscribe.</span>
+                <span class="lang-ru"><b>Добро пожаловать.</b><br>Кликайте по ссылкам. Смотрите. Подписывайтесь.</span>
+                <span class="lang-en" style="display:none;"><b>Welcome.</b><br>Click the links. Explore. Subscribe.</span>
             </p>
 
             <p>
-                <span><b>Энжой.</b></span>
-                <span><b>Enjoy.</b></span>
+                <span class="lang-ru"><b>Энжой.</b></span>
+                <span class="lang-en" style="display:none;"><b>Enjoy.</b></span>
             </p>
         </section>
 
-        
-        <section>
-            <div>
-                <a href="https://t.me/testo_mamy_shreda" target="_blank">Telegram</a>
-                <a href="https://discord.gg/" target="_blank">Discord</a>
-                <a href="https://chudovysko.tumblr.com/" target="_blank">Tumblr</a>
-                <a href="https://pin.it/5SLOLO39S" target="_blank">Pinterest</a>
-                <a href="https://chudo-testo.bsky.social" target="_blank">Bluesky</a>
+        <!-- Баннер 2 (3:1) — подложка для кнопок 5 отработанных соцсетей -->
+        <section class="social-banner-container">
+            <div class="social-grid">
+                <a href="https://t.me/testo_mamy_shreda" target="_blank" class="social-card">Telegram</a>
+                <a href="https://discord.gg/" target="_blank" class="social-card">Discord</a>
+                <a href="https://chudovysko.tumblr.com/" target="_blank" class="social-card">Tumblr</a>
+                <a href="https://pin.it/5SLOLO39S" target="_blank" class="social-card">Pinterest</a>
+                <a href="https://chudo-testo.bsky.social" target="_blank" class="social-card">Bluesky</a>
             </div>
         </section>
 
-        
-        <div>
-            <a href="app.html">
-                <span>
-                    <span>AutoPosterApp — Описание проекта</span>
-                    <span>AutoPosterApp — Project Overview</span>
+        <!-- Компактная кнопка перехода на страницу AutoPosterApp -->
+        <div class="nav-compact-box">
+            <a href="app.html" class="nav-compact-btn">
+                <span class="nav-btn-main">
+                    <span class="lang-ru">AutoPosterApp — Описание проекта</span>
+                    <span class="lang-en" style="display:none;">AutoPosterApp — Project Overview</span>
                 </span>
-                <span>
-                    <span>Архитектура, функционал и техническая документация</span>
-                    <span>Architecture, features, and technical documentation</span>
+                <span class="nav-btn-sub">
+                    <span class="lang-ru">Архитектура, функционал и техническая документация</span>
+                    <span class="lang-en" style="display:none;">Architecture, features, and technical documentation</span>
                 </span>
             </a>
         </div>
     </main>
 
     <footer>
-        <div>
+        <div class="footer-content">
             <span>© 2026 chudovysko (Testo Mamy Shredyngerah)</span>
-            <span>•</span>
-            <a href="privacy.html">
-                <span>Политика Конфиденциальности</span>
-                <span>Privacy Policy</span>
+            <span class="footer-dot">•</span>
+            <a href="privacy.html" class="footer-link">
+                <span class="lang-ru">Политика Конфиденциальности</span>
+                <span class="lang-en" style="display:none;">Privacy Policy</span>
             </a>
-            <span>•</span>
-            <a href="mailto:koheyre.yuki@gmail.com">
-                <span>Для обратной связи со мной</span>
-                <span>Contact me</span>
+            <span class="footer-dot">•</span>
+            <a href="mailto:koheyre.yuki@gmail.com" class="footer-link">
+                <span class="lang-ru">Для обратной связи со мной</span>
+                <span class="lang-en" style="display:none;">Contact me</span>
             </a>
         </div>
     </footer>
+
+    <script>
+        function setLang(lang) {
+            const isRu = lang === 'ru';
+            document.querySelectorAll('.lang-ru').forEach(el => el.style.display = isRu ? '' : 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isRu ? 'none' : '');
+            
+            document.getElementById('btn-ru').classList.toggle('active', isRu);
+            document.getElementById('btn-en').classList.toggle('active', !isRu);
+            document.documentElement.lang = lang;
+        }
+    </script>
+</body>
+</html>
