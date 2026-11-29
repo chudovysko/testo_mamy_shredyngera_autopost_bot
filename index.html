@@ -1,6 +1,3 @@
-### 1. `index.html` (Главный хаб)
-
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,11 +11,10 @@
     <style>
         :root {
             --bg-color: #121212;
-            --card-bg: rgba(26, 22, 18, 0.65);
+            --card-bg: rgba(26, 22, 18, 0.75);
             --text-color: #e6e4df;
             --amber-yellow: #d4a359;
             --amber-hover: #e5b36a;
-            --amber-glow: rgba(212, 163, 89, 0.5);
             --ivory: #f5f5f0;
         }
 
@@ -32,7 +28,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             font-family: 'PT Serif', serif;
-            line-height: 1.6;
+            line-height: 1.65;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -40,24 +36,24 @@
 
         header {
             position: relative;
-            padding: 2.5rem 1.5rem 1.2rem;
+            padding: 2.2rem 1.5rem 1.2rem;
             text-align: center;
-            background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%);
+            background: #121212;
         }
 
-        /* Кнопки переключения языка */
+        /* Переключатель языка */
         .lang-switch {
             position: absolute;
             top: 1.2rem;
             right: 1.5rem;
             display: flex;
-            gap: 0.5rem;
+            gap: 0.4rem;
             z-index: 10;
         }
 
         .lang-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(212, 163, 89, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 163, 89, 0.4);
             color: var(--ivory);
             padding: 0.35rem 0.8rem;
             font-family: 'Alegreya', serif;
@@ -72,39 +68,38 @@
             color: #121212;
             border-color: var(--amber-yellow);
             font-weight: bold;
-            box-shadow: 0 0 10px var(--amber-glow);
         }
 
         .nickname {
             font-family: 'Rakkas', cursive;
-            font-size: 3.4rem;
+            font-size: 3.5rem;
             color: var(--amber-yellow);
             line-height: 1.1;
             letter-spacing: 1px;
-            text-shadow: 0 3px 12px rgba(0,0,0,0.6);
         }
 
         .tagline {
             font-family: 'PT Serif', serif;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--ivory);
             margin-top: 0.4rem;
             opacity: 0.95;
         }
 
+        /* Формат баннеров 3:1 */
         .banner-cover {
             width: 100%;
             max-width: 1000px;
-            margin: 1rem auto 2rem;
+            margin: 1.2rem auto 2rem;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-            border: 1px solid rgba(212, 163, 89, 0.25);
+            border: 1px solid rgba(212, 163, 89, 0.3);
+            aspect-ratio: 3 / 1;
         }
 
         .banner-cover img {
             width: 100%;
-            aspect-ratio: 3 / 1;
+            height: 100%;
             object-fit: cover;
             display: block;
         }
@@ -121,47 +116,37 @@
             font-family: 'Vollkorn', serif;
             font-weight: 900;
             color: var(--amber-yellow);
-            margin-bottom: 1rem;
+            margin-top: 1.6rem;
+            margin-bottom: 0.8rem;
         }
 
         h2 {
-            font-size: 2rem;
-            border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+            font-size: 1.8rem;
+            border-bottom: 1px solid rgba(212, 163, 89, 0.3);
             padding-bottom: 0.4rem;
-            margin-top: 1.8rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
         }
 
         .intro-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1.2rem;
+            font-size: 1.08rem;
+            margin-bottom: 1.1rem;
             color: var(--text-color);
         }
 
-        /* Баннер 1 как фон для соцсетей */
+        /* Баннер 2 как чистый фон для карточек соцсетей без размытия */
         .social-banner-container {
             position: relative;
-            margin-top: 2.5rem;
+            margin-top: 2.8rem;
             border-radius: 14px;
             overflow: hidden;
-            padding: 2.5rem 1.5rem;
-            background-image: url('баннер 1.png');
+            padding: 2.2rem 1.5rem;
+            background-image: url('баннер 2.png');
             background-size: cover;
             background-position: center;
             border: 1px solid rgba(212, 163, 89, 0.35);
-            box-shadow: inset 0 0 90px rgba(0,0,0,0.85);
-        }
-
-        .social-banner-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(18, 18, 18, 0.45);
-            backdrop-filter: blur(2px);
-            z-index: 1;
-        }
-
-        .social-content {
-            position: relative;
-            z-index: 2;
         }
 
         .social-grid {
@@ -169,62 +154,77 @@
             justify-content: space-evenly;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.5rem;
+            gap: 1.2rem;
         }
 
+        /* Рамочные компактные блоки соцсетей БЕЗ подсвечивания свечением */
         .social-card {
             background: var(--card-bg);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(212, 163, 89, 0.35);
-            border-radius: 10px;
-            padding: 0.75rem 1.2rem;
+            border: 1px solid rgba(212, 163, 89, 0.5);
+            border-radius: 8px;
+            padding: 0.65rem 1.1rem;
             text-align: center;
             text-decoration: none;
             color: var(--ivory);
             font-family: 'Nunito', sans-serif;
             font-weight: 900;
-            font-size: 1rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            min-width: 160px;
-            max-width: 210px;
-            flex: 1 1 160px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            font-size: 0.98rem;
+            transition: background 0.25s ease, color 0.25s ease;
+            min-width: 150px;
+            max-width: 200px;
+            flex: 1 1 150px;
         }
 
+        /* При наведении фон блока становится приглушенно янтарным */
         .social-card:hover {
-            transform: translateY(-4px) scale(1.03);
-            background: rgba(45, 35, 25, 0.85);
-            border-color: var(--amber-yellow);
-            color: var(--amber-hover);
-            box-shadow: 0 0 18px var(--amber-glow);
-        }
-
-        .nav-links {
-            margin-top: 2rem;
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        .nav-btn {
-            display: inline-block;
-            padding: 0.7rem 1.4rem;
-            border-radius: 8px;
-            background: rgba(212, 163, 89, 0.12);
-            border: 1px solid var(--amber-yellow);
-            color: var(--amber-yellow);
-            text-decoration: none;
-            font-family: 'Vollkorn', serif;
-            font-weight: 700;
-            font-size: 1.05rem;
-            transition: all 0.25s ease;
-        }
-
-        .nav-btn:hover {
             background: var(--amber-yellow);
             color: #121212;
-            box-shadow: 0 0 15px var(--amber-glow);
+            border-color: var(--amber-yellow);
+        }
+
+        /* Блок 3:1 перехода на 2 страницу внизу */
+        .app-link-banner {
+            display: block;
+            margin-top: 3rem;
+            text-decoration: none;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--amber-yellow);
+            aspect-ratio: 3 / 1;
+            background-color: #1a1612;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .app-link-banner:hover {
+            transform: translateY(-3px);
+            border-color: var(--amber-hover);
+        }
+
+        .app-link-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(18, 18, 18, 0.75);
+        }
+
+        .nav-banner-title {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--amber-yellow);
+            margin-bottom: 0.4rem;
+        }
+
+        .nav-banner-sub {
+            font-family: 'PT Serif', serif;
+            font-size: 1.1rem;
+            color: var(--ivory);
         }
 
         /* Колонтитул (Footer) */
@@ -234,7 +234,7 @@
             padding: 1.2rem 1rem;
             text-align: center;
             font-family: 'Alegreya', serif;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             font-weight: 400;
             color: var(--ivory);
         }
@@ -250,7 +250,7 @@
         .footer-link {
             color: var(--ivory);
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: color 0.25s ease, text-decoration 0.25s ease;
         }
 
         .footer-link:hover {
@@ -271,58 +271,107 @@
         </div>
         <div class="nickname">chudovysko</div>
         <div class="tagline">
-            <span class="lang-ru">Тесто Мамы Шрёдингера — Art & Python Development</span>
-            <span class="lang-en" style="display:none;">Testo Mamy Schredyngera — Art & Python Development</span>
+            <span class="lang-ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
+            <span class="lang-en" style="display:none;">Testo Mamy Schroedingera — Art & Python Development</span>
         </div>
     </header>
 
+    <!-- Баннер 1 (3:1) под текстом шапки -->
     <div class="banner-cover">
-        <img src="баннер 3.png" alt="Header Cover Banner 3">
+        <img src="баннер 1.png" alt="Header Cover Banner 1">
     </div>
 
     <main>
         <section class="intro-text">
             <h2>
-                <span class="lang-ru">Хэй! На связи chudovysko</span>
-                <span class="lang-en" style="display:none;">Hey! This is chudovysko</span>
+                <span class="lang-ru">Хэй! На связи chudovysko — главный ведущий группы Тесто Мамы Шрёдингера.</span>
+                <span class="lang-en" style="display:none;">Hey! chudovysko here — head host of the Testo Mamy Shredyngerah project.</span>
             </h2>
+            
             <p>
-                <span class="lang-ru">Добро пожаловать в мой персональный арт-хаб и творческую лабораторию <b>«Тесто Мамы Шрёдингера»</b>! Здесь объединяются цифровая графика, иллюстрации и Python-инженерия.</span>
-                <span class="lang-en" style="display:none;">Welcome to my personal art hub and creative laboratory <b>"Testo MamySchredyngera"</b>! Here digital graphics, illustrations, and Python engineering converge.</span>
+                <span class="lang-ru">Я, как это круто говорить, digital-художник. И по совместительству — питикодер-домоучка; о чем уже не так круто говорить.</span>
+                <span class="lang-en" style="display:none;">I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</span>
             </p>
+
+            <h3>
+                <span class="lang-ru">Чем я занимаюсь?</span>
+                <span class="lang-en" style="display:none;">What do I do?</span>
+            </h3>
+
             <p>
-                <span class="lang-ru">Главный технический двигатель этого проекта — мультипостинг-бот <b>AutoPosterApp</b>, созданный для автоматизации кросс-публикаций оригинальных иллюстраций и поэтапных процессингов напрямую в социальные сети.</span>
-                <span class="lang-en" style="display:none;">The core technical engine behind this project is the <b>AutoPosterApp</b> multiposting bot, built to streamline art publishing across social platforms.</span>
+                <span class="lang-ru"><b>Рисую:</b> цифровые иллюстрации, поэтапные процессы и "арт-карусели", чем бы эта бесовщина не была.</span>
+                <span class="lang-en" style="display:none;"><b>Drawing:</b> digital illustrations, step-by-step processes, and "art carousels", whatever that madness is.</span>
+            </p>
+
+            <p>
+                <span class="lang-ru"><b>Кодю:</b> прямо сейчас пишу бота с поддержкой архитектуры кроссплатформенных сервисов — это мой главный проект на данный момент.</span>
+                <span class="lang-en" style="display:none;"><b>Coding:</b> right now I'm building a bot architecture supporting cross-platform automation — that's my main focus at the moment.</span>
+            </p>
+
+            <h3>
+                <span class="lang-ru">Вашему вниманию!</span>
+                <span class="lang-en" style="display:none;">Behold!</span>
+            </h3>
+
+            <p>
+                <span class="lang-ru"><b>AutoPosterApp</b>, который в один клик рассылает контент на 5+ (цифра еще может поменяться к концу проекта) площадок с умной дедупликацией по MD5 и оптимизацией файлов на лету.</span>
+                <span class="lang-en" style="display:none;"><b>AutoPosterApp</b>, which distributes content across 5+ (the count might change by project end) platforms in one click, complete with smart MD5 deduplication and on-the-fly file optimization.</span>
+            </p>
+
+            <p>
+                <span class="lang-ru">Зацепило? Меня прям затянуло.</span>
+                <span class="lang-en" style="display:none;">Hooked? I'm completely sucked in.</span>
+            </p>
+
+            <p>
+                <span class="lang-ru">А теперь немножко про сам "сайт" — эта страница, это мой единый хаб. То есть?</span>
+                <span class="lang-en" style="display:none;">Now a bit about this "site" — this page is my unified hub. Meaning?</span>
+            </p>
+
+            <p>
+                <span class="lang-ru">Здесь собраны прямые ссылки на все мои арт-галереи, исходники на GitHub, а также технические и юридические страницы (Privacy Policy & Terms) для верификации моих приложений.</span>
+                <span class="lang-en" style="display:none;">Here you'll find direct links to all my art galleries, GitHub sources, as well as technical and legal pages (Privacy Policy & Terms) for app verification.</span>
+            </p>
+
+            <p>
+                <span class="lang-ru"><b>Добро пожаловать.</b><br>Кликайте по ссылкам. Смотрите. Подписывайтесь.</span>
+                <span class="lang-en" style="display:none;"><b>Welcome.</b><br>Click the links. Explore. Subscribe.</span>
+            </p>
+
+            <p>
+                <span class="lang-ru"><b>Энжой.</b></span>
+                <span class="lang-en" style="display:none;"><b>Enjoy.</b></span>
             </p>
         </section>
 
-        <div class="nav-links">
-            <a href="app.html" class="nav-btn">
-                <span class="lang-ru">🤖 О боте AutoPosterApp</span>
-                <span class="lang-en" style="display:none;">🤖 About AutoPosterApp</span>
-            </a>
-        </div>
-
+        <!-- Баннер 2 как фон для блоков соцсетей БЕЗ размытия и БЕЗ заголовка -->
         <section class="social-banner-container">
-            <div class="social-banner-overlay"></div>
-            <div class="social-content">
-                <h2 style="text-align: center; color: var(--ivory); border-bottom: none; margin-bottom: 0.5rem;">
-                    <span class="lang-ru">Мои соцсети & Портфолио</span>
-                    <span class="lang-en" style="display:none;">Socials & Portfolio</span>
-                </h2>
-                <div class="social-grid">
-                    <a href="https://t.me/testo_mamy_shreda" target="_blank" class="social-card">Telegram Channel</a>
-                    <a href="https://chudovysko.tumblr.com/" target="_blank" class="social-card">Tumblr Portfolio</a>
-                    <a href="https://pin.it/5SLOLO39S" target="_blank" class="social-card">Pinterest Board</a>
-                    <a href="https://chudo-testo.bsky.social" target="_blank" class="social-card">Bluesky Feed</a>
-                </div>
+            <div class="social-grid">
+                <a href="https://t.me/testo_mamy_shreda" target="_blank" class="social-card">Telegram Channel</a>
+                <a href="https://chudovysko.tumblr.com/" target="_blank" class="social-card">Tumblr Portfolio</a>
+                <a href="https://pin.it/5SLOLO39S" target="_blank" class="social-card">Pinterest Board</a>
+                <a href="https://chudo-testo.bsky.social" target="_blank" class="social-card">Bluesky Feed</a>
             </div>
         </section>
+
+        <!-- Блок 3:1 перехода на 2 страницу (AutoPosterApp) -->
+        <a href="app.html" class="app-link-banner">
+            <div class="app-link-content">
+                <div class="nav-banner-title">
+                    <span class="lang-ru">AutoPosterApp — Описание проекта</span>
+                    <span class="lang-en" style="display:none;">AutoPosterApp — Project Overview</span>
+                </div>
+                <div class="nav-banner-sub">
+                    <span class="lang-ru">Архитектура, функционал и техническая документация</span>
+                    <span class="lang-en" style="display:none;">Architecture, features, and technical documentation</span>
+                </div>
+            </div>
+        </a>
     </main>
 
     <footer>
         <div class="footer-content">
-            <span>© 2026 chudovysko (Testo Mamy Schredyngerah)</span>
+            <span>© 2026 chudovysko (Testo Mamy Shredyngerah)</span>
             <span class="footer-dot">•</span>
             <a href="privacy.html" class="footer-link">
                 <span class="lang-ru">Политика Конфиденциальности</span>
