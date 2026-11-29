@@ -1,213 +1,347 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoPosterApp — Documentation & Privacy Policy</title>
+    <title>chudovysko | Hub & Art Portfolio</title>
+    <!-- Google Fonts Integration -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="[suspicious link removed]" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0d0f12;
-            --card-bg: #15181e;
-            --card-border: #242933;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
+            --bg-color: #121212;
+            --card-bg: rgba(26, 22, 18, 0.65);
+            --text-color: #e6e4df;
+            --amber-yellow: #d4a359;
+            --amber-hover: #e5b36a;
+            --amber-glow: rgba(212, 163, 89, 0.5);
+            --ivory: #f5f5f0;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
             background-color: var(--bg-color);
-            color: var(--text-main);
+            color: var(--text-color);
+            font-family: 'PT Serif', serif;
             line-height: 1.6;
-            padding: 24px 16px;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        body.lang-en .ru { display: none; }
-        body.lang-ru .en { display: none; }
-
-        .back-nav {
-            margin-bottom: 24px;
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
         }
 
-        .back-link {
-            color: #f59e0b;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
+        header {
+            position: relative;
+            padding: 2.5rem 1.5rem 1.2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%);
+        }
+
+        /* Кнопки переключения языка */
+        .lang-switch {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
         }
 
         .lang-btn {
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            padding: 6px 14px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            color: var(--ivory);
+            padding: 0.35rem 0.8rem;
+            font-family: 'Alegreya', serif;
+            font-size: 0.95rem;
             cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 700;
+            border-radius: 4px;
+            transition: all 0.25s ease;
         }
 
-        .doc-section {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--amber-yellow);
+            color: #121212;
+            border-color: var(--amber-yellow);
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--amber-glow);
+        }
+
+        .nickname {
+            font-family: 'Rakkas', cursive;
+            font-size: 3.4rem;
+            color: var(--amber-yellow);
+            line-height: 1.1;
+            letter-spacing: 1px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+        }
+
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-size: 1.1rem;
+            color: var(--ivory);
+            margin-top: 0.4rem;
+            opacity: 0.95;
+        }
+
+        .banner-cover {
+            width: 100%;
+            max-width: 1000px;
+            margin: 1rem auto 2rem;
             border-radius: 12px;
-            padding: 32px;
-            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border: 1px solid rgba(212, 163, 89, 0.25);
         }
 
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 12px;
-            color: #ffffff;
+        .banner-cover img {
+            width: 100%;
+            aspect-ratio: 3 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Vollkorn', serif;
+            font-weight: 900;
+            color: var(--amber-yellow);
+            margin-bottom: 1rem;
         }
 
         h2 {
-            font-size: 1.25rem;
-            margin: 24px 0 12px;
-            color: #ffffff;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 6px;
+            font-size: 2rem;
+            border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+            padding-bottom: 0.4rem;
+            margin-top: 1.8rem;
         }
 
-        p, li {
-            font-size: 0.93rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+        .intro-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-color);
         }
 
-        ul {
-            padding-left: 20px;
-            margin-bottom: 16px;
+        /* Баннер 1 как фон для соцсетей */
+        .social-banner-container {
+            position: relative;
+            margin-top: 2.5rem;
+            border-radius: 14px;
+            overflow: hidden;
+            padding: 2.5rem 1.5rem;
+            background-image: url('баннер 1.png');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            box-shadow: inset 0 0 90px rgba(0,0,0,0.85);
         }
 
-        .badge {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-            padding: 4px 12px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 16px;
+        .social-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 1;
         }
 
-        .code-block {
-            background: #090a0d;
-            border: 1px solid var(--card-border);
-            padding: 16px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 0.85rem;
-            color: #d1d5db;
-            overflow-x: auto;
-            margin: 12px 0 20px;
+        .social-content {
+            position: relative;
+            z-index: 2;
         }
 
-        footer {
+        .social-grid {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(212, 163, 89, 0.35);
+            border-radius: 10px;
+            padding: 0.75rem 1.2rem;
             text-align: center;
-            padding: 20px 0;
-            color: var(--text-muted);
-            font-size: 0.8rem;
+            text-decoration: none;
+            color: var(--ivory);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            min-width: 160px;
+            max-width: 210px;
+            flex: 1 1 160px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .social-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            background: rgba(45, 35, 25, 0.85);
+            border-color: var(--amber-yellow);
+            color: var(--amber-hover);
+            box-shadow: 0 0 18px var(--amber-glow);
+        }
+
+        .nav-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
+            background: rgba(212, 163, 89, 0.12);
+            border: 1px solid var(--amber-yellow);
+            color: var(--amber-yellow);
+            text-decoration: none;
+            font-family: 'Vollkorn', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--amber-yellow);
+            color: #121212;
+            box-shadow: 0 0 15px var(--amber-glow);
+        }
+
+        /* Колонтитул (Footer) */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.2rem 1rem;
+            text-align: center;
+            font-family: 'Alegreya', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--ivory);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--ivory);
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--amber-yellow);
+            text-decoration: underline;
+        }
+
+        .footer-dot {
+            opacity: 0.6;
         }
     </style>
 </head>
-<body class="lang-en">
+<body>
+    <header>
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="nickname">chudovysko</div>
+        <div class="tagline">
+            <span class="lang-ru">Тесто Мамы Шрёдингера — Art & Python Development</span>
+            <span class="lang-en" style="display:none;">Testo Mamy Schroedingera — Art & Python Development</span>
+        </div>
+    </header>
 
-    <div class="back-nav">
-        <a href="index.html" class="back-link">← <span class="en">Back to Main Hub</span><span class="ru">Вернуться на главную</span></a>
-        <button class="lang-btn" id="lang-btn" onclick="toggleLanguage()">EN / RU</button>
+    <div class="banner-cover">
+        <img src="баннер 3.png" alt="Header Cover Banner 3">
     </div>
 
-    <section class="doc-section">
-        <h1>AutoPosterApp</h1>
-        <span class="badge">Python 3.12 | Modular Automation System</span>
+    <main>
+        <section class="intro-text">
+            <h2>
+                <span class="lang-ru">Хэй! На связи chudovysko</span>
+                <span class="lang-en" style="display:none;">Hey! This is chudovysko</span>
+            </h2>
+            <p>
+                <span class="lang-ru">Добро пожаловать в мой персональный арт-хаб и творческую лабораторию <b>«Тесто Мамы Шрёдингера»</b>! Здесь объединяются цифровая графика, иллюстрации и Python-инженерия.</span>
+                <span class="lang-en" style="display:none;">Welcome to my personal art hub and creative laboratory <b>"Testo Mamy Schroedingera"</b>! Here digital graphics, illustrations, and Python engineering converge.</span>
+            </p>
+            <p>
+                <span class="lang-ru">Главный технический двигатель этого проекта — мультипостинг-бот <b>AutoPosterApp</b>, созданный для автоматизации кросс-публикаций оригинальных иллюстраций и поэтапных процессингов напрямую в социальные сети.</span>
+                <span class="lang-en" style="display:none;">The core technical engine behind this project is the <b>AutoPosterApp</b> multiposting bot, built to streamline art publishing across social platforms.</span>
+            </p>
+        </section>
 
-        <!-- English Documentation -->
-        <div class="en">
-            <p><strong>AutoPosterApp (AutoPoster_TMS_bot)</strong> is a modular desktop application designed for digital creators to automate multi-platform art distribution across social networks.</p>
-
-            <h2>Core Capabilities</h2>
-            <ul>
-                <li><strong>Multi-Platform Publishing:</strong> One-click posting to Telegram, Discord, Tumblr, Bluesky (AT Protocol), and Pinterest Sandbox.</li>
-                <li><strong>Smart Deduplication:</strong> Calculates local MD5 hashes for uploaded artwork and cross-references a local <code>published_history.json</code> database to prevent duplicate posts.</li>
-                <li><strong>On-the-Fly Optimization:</strong> Automatically compresses images over 1.8MB via Pillow and scales resolution to fit strict platform limits (e.g. Bluesky 2MB blob cap).</li>
-                <li><strong>Markdown & HTML Formatting:</strong> Preserves custom line breaks, tags, and formatting rules tailored per platform adapter.</li>
-            </ul>
-
-            <h2>Project Architecture</h2>
-            <div class="code-block">
-AutoPoster/<br>
-├── core/                # Core manager & MD5 payload logic<br>
-├── platforms/<br>
-│   ├── adapters/        # Platform-specific interface adapters<br>
-│   └── raw_bots/        # Low-level REST API & OAuth clients<br>
-├── settings.py          # Isolated tokens & secrets<br>
-└── main.py              # Central entry point
-            </div>
-
-            <h2 id="privacy">Privacy Policy & Terms of Service</h2>
-            <p><strong>1. Local Token Storage:</strong> All API tokens, OAuth keys, and secrets are stored locally on the user's personal computer inside <code>settings.py</code> and are never transmitted to external third-party servers.</p>
-            <p><strong>2. User Data Privacy:</strong> AutoPosterApp does not harvest, store, track, or share personal data, telemetry, or user information from channel followers or platform accounts.</p>
-            <p><strong>3. API Usage:</strong> All API calls are executed strictly directly to official platform endpoints (Telegram API, Pinterest Sandbox API, Bluesky XRPC, Tumblr API v2, Discord Webhooks) solely to publish author content.</p>
+        <div class="nav-links">
+            <a href="app.html" class="nav-btn">
+                <span class="lang-ru">🤖 О боте AutoPosterApp</span>
+                <span class="lang-en" style="display:none;">🤖 About AutoPosterApp</span>
+            </a>
         </div>
 
-        <!-- Russian Documentation -->
-        <div class="ru">
-            <p><strong>AutoPosterApp (AutoPoster_TMS_bot)</strong> — это модульная система автоматизации, разработанная для авторов цифрового контента для одновременной дистрибуции арт-работ в социальные сети.</p>
-
-            <h2>Основные возможности</h2>
-            <ul>
-                <li><strong>Мультипостинг:</strong> Публикация в один клик в Telegram, Discord, Tumblr, Bluesky (AT Protocol) и Pinterest Sandbox.</li>
-                <li><strong>Защита от дублей:</strong> Расчёт MD5-хэшей загружаемых файлов и сверка с базой <code>published_history.json</code> для предотвращения повторных отправок.</li>
-                <li><strong>Авто-сжатие:</strong> Оптимизация тяжелых изображений (>1.8 МБ) через Pillow со сжатием разрешения под требования сетей (например, лимит 2 МБ в Bluesky).</li>
-                <li><strong>Форматирование:</strong> Сохранение переносов строк, хэштегов и правил разметки под спецификацию каждого адаптера.</li>
-            </ul>
-
-            <h2>Архитектура проекта</h2>
-            <div class="code-block">
-AutoPoster/<br>
-├── core/                # Менеджер публикаций и дедупликация MD5<br>
-├── platforms/<br>
-│   ├── adapters/        # Адаптеры платформ<br>
-│   └── raw_bots/        # Клиенты REST API и OAuth1/2<br>
-├── settings.py          # Центральный конфиг токенов<br>
-└── main.py              # Точка входа
+        <section class="social-banner-container">
+            <div class="social-banner-overlay"></div>
+            <div class="social-content">
+                <h2 style="text-align: center; color: var(--ivory); border-bottom: none; margin-bottom: 0.5rem;">
+                    <span class="lang-ru">Мои соцсети & Портфолио</span>
+                    <span class="lang-en" style="display:none;">Socials & Portfolio</span>
+                </h2>
+                <div class="social-grid">
+                    <a href="https://t.me/testo_mamy_shreda" target="_blank" class="social-card">Telegram Channel</a>
+                    <a href="https://chudovysko.tumblr.com/" target="_blank" class="social-card">Tumblr Portfolio</a>
+                    <a href="https://pin.it/5SLOLO39S" target="_blank" class="social-card">Pinterest Board</a>
+                    <a href="https://chudo-testo.bsky.social" target="_blank" class="social-card">Bluesky Feed</a>
+                </div>
             </div>
-
-            <h2 id="privacy">Политика Конфиденциальности и Условия</h2>
-            <p><strong>1. Хранение токенов:</strong> Все API-ключи, токены и секреты хранятся исключительно локально на ПК пользователя в файле <code>settings.py</code> и никогда не передаются на сторонние серверы.</p>
-            <p><strong>2. Конфиденциальность:</strong> Приложение не собирает, не отслеживает, не сохраняет и не передаёт личные данные пользователей или подписчиков платформ.</p>
-            <p><strong>3. Использование API:</strong> Запросы отправляются напрямую к официальным эндпоинтам платформ только для размещения материалов автора.</p>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer>
-        <p>© 2026 chudovysko (Schrödinger's Mom's Dough). All rights reserved.</p>
+        <div class="footer-content">
+            <span>© 2026 chudovysko (Schrödinger's Mom's Dough)</span>
+            <span class="footer-dot">•</span>
+            <a href="privacy.html" class="footer-link">
+                <span class="lang-ru">Политика Конфиденциальности</span>
+                <span class="lang-en" style="display:none;">Privacy Policy</span>
+            </a>
+            <span class="footer-dot">•</span>
+            <a href="mailto:koheyre.yuki@gmail.com" class="footer-link">
+                <span class="lang-ru">Для обратной связи со мной</span>
+                <span class="lang-en" style="display:none;">Contact me</span>
+            </a>
+        </div>
     </footer>
 
     <script>
-        function toggleLanguage() {
-            const body = document.body;
-            const btn = document.getElementById('lang-btn');
-            if (body.classList.contains('lang-en')) {
-                body.classList.remove('lang-en');
-                body.classList.add('lang-ru');
-                btn.innerText = 'RU / EN';
-            } else {
-                body.classList.remove('lang-ru');
-                body.classList.add('lang-en');
-                btn.innerText = 'EN / RU';
-            }
+        function setLang(lang) {
+            const isRu = lang === 'ru';
+            document.querySelectorAll('.lang-ru').forEach(el => el.style.display = isRu ? '' : 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isRu ? 'none' : '');
+            
+            document.getElementById('btn-ru').classList.toggle('active', isRu);
+            document.getElementById('btn-en').classList.toggle('active', !isRu);
+            document.documentElement.lang = lang;
         }
     </script>
 </body>
