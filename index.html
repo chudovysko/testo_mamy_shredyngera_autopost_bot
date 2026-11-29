@@ -36,7 +36,7 @@
             flex-direction: column;
         }
 
-        /* Компактная шапка-баннер с градиентной подложкой и расположением элементов из отрезка */
+        /* Компактная шапка-баннер */
         header {
             position: relative;
             padding: 44px 28px;
@@ -75,7 +75,7 @@
             text-shadow: 0 2px 6px rgba(0,0,0,0.95);
         }
 
-        /* Переключатель языка справа в шапке */
+        /* Переключатель языка */
         .lang-switch {
             display: flex;
             gap: 0.4rem;
@@ -199,48 +199,34 @@
             border-color: var(--amber-yellow);
         }
 
-        /* Кнопка перехода */
+        /* Компактная кнопка перехода справа */
         .nav-compact-box {
             margin-top: 2rem;
-            text-align: center;
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
         }
 
         .nav-compact-btn {
             display: inline-flex;
-            flex-direction: column;
             align-items: center;
-            gap: 0.2rem;
-            padding: 0.65rem 1.4rem;
-            border-radius: 8px;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
             background: var(--amber-bg);
             border: 1px solid var(--amber-yellow);
             color: var(--amber-yellow);
             text-decoration: none;
+            font-family: 'Vollkorn', serif;
+            font-weight: 700;
+            font-size: 0.95rem;
             transition: all 0.25s ease;
-            max-width: 480px;
-            margin: 0 auto;
         }
 
         .nav-compact-btn:hover {
             background: var(--amber-yellow);
             color: #121212;
-            box-shadow: 0 0 12px rgba(212, 163, 89, 0.35);
-        }
-
-        .nav-btn-main {
-            font-family: 'Vollkorn', serif;
-            font-weight: 900;
-            font-size: 1.1rem;
-        }
-
-        .nav-btn-sub {
-            font-family: 'PT Serif', serif;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .nav-compact-btn:hover .nav-btn-sub {
-            color: #121212;
+            box-shadow: 0 0 10px rgba(212, 163, 89, 0.35);
         }
 
         /* Колонтитул */
@@ -280,13 +266,12 @@
     </style>
 </head>
 <body>
-    <!-- Компактная шапка-баннер с выравниванием space-between -->
     <header>
         <div class="header-title">
             <h1>chudovysko</h1>
             <div class="subtitle">
-                <span class="en" style="display:none;">Testo Mamy Shredyngerah — Artlets & Python Codey-wodes</span>
-                <span class="ru">Тесто Мамы Шрёдингера — Рисики и Кодики</span>
+                <span class="en" style="display:none;">Testo Mamy Schroedingera — Art &amp; Python Development</span>
+                <span class="ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
             </div>
         </div>
         <div class="lang-switch">
@@ -296,10 +281,9 @@
     </header>
 
     <main>
-        <!-- Текстовый блок bio-card -->
         <section class="bio-card">
             <div class="en" style="display:none;">
-                <p>Hey! chudovysko here — head host of Testo Mamy Shredyngerah project.</p>
+                <p>Hey! chudovysko here — head host of the Schrödinger's Mom's Dough project.</p>
                 <p>I am, as people fancy saying, a digital artist. And concurrently — a self-taught py-coder; which sounds a bit less fancy to admit.</p>
                 <p><strong>What do I do?</strong><br>
                 <strong>Drawing:</strong> digital illustrations, step-by-step processes, and "art carousels", whatever that madness is.<br>
@@ -346,24 +330,18 @@
             </div>
         </section>
 
-        <!-- Переход на 2 страницу -->
+        <!-- Уменьшенная кнопка перехода с наименованием AutoPosterApp и стрелкой справа -->
         <div class="nav-compact-box">
             <a href="app.html" class="nav-compact-btn">
-                <span class="nav-btn-main">
-                    <span class="ru">AutoPosterApp — Описание проекта</span>
-                    <span class="en" style="display:none;">AutoPosterApp — Project Overview</span>
-                </span>
-                <span class="nav-btn-sub">
-                    <span class="ru">Архитектура, функционал и техническая документация</span>
-                    <span class="en" style="display:none;">Architecture, features, and technical documentation</span>
-                </span>
+                <span>AutoPosterApp</span>
+                <span>→</span>
             </a>
         </div>
     </main>
 
     <footer>
         <div class="footer-content">
-            <span>© 2026 chudovysko (Testo Mamy Shredyngerah)</span>
+            <span>© 2026 chudovysko (Schrödinger's Mom's Dough)</span>
             <span class="footer-dot">•</span>
             <a href="privacy.html" class="footer-link">
                 <span class="ru">Политика Конфиденциальности</span>
