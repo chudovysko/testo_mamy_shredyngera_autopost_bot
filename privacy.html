@@ -35,15 +35,14 @@
 
         header {
             position: relative;
-            padding: 2.2rem 1.5rem 1.2rem;
+            padding: 1.2rem 1.5rem 0.5rem;
             text-align: center;
             background: #121212;
         }
 
-        /* Кнопка Вернуться назад слева */
         .back-link-top {
             position: absolute;
-            top: 1.2rem;
+            top: 1rem;
             left: 1.5rem;
             color: var(--amber-yellow);
             text-decoration: none;
@@ -58,10 +57,9 @@
             text-decoration: underline;
         }
 
-        /* Кнопки переключения языка справа */
         .lang-switch {
             position: absolute;
-            top: 1.2rem;
+            top: 1rem;
             right: 1.5rem;
             display: flex;
             gap: 0.4rem;
@@ -72,7 +70,7 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(212, 163, 89, 0.4);
             color: var(--ivory);
-            padding: 0.35rem 0.8rem;
+            padding: 0.3rem 0.75rem;
             font-family: 'Alegreya', serif;
             font-size: 0.95rem;
             cursor: pointer;
@@ -85,21 +83,6 @@
             color: #121212;
             border-color: var(--amber-yellow);
             font-weight: bold;
-        }
-
-        .nickname {
-            font-family: 'Rakkas', cursive;
-            font-size: 3.5rem;
-            color: var(--amber-yellow);
-            line-height: 1.1;
-        }
-
-        .tagline {
-            font-family: 'PT Serif', serif;
-            font-size: 1.15rem;
-            color: var(--ivory);
-            margin-top: 0.4rem;
-            opacity: 0.95;
         }
 
         main {
@@ -135,7 +118,6 @@
             font-size: 1.05rem;
         }
 
-        /* Колонтитул (Footer) */
         footer {
             background-color: #0a0a0a;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -174,56 +156,51 @@
 <body>
     <header>
         <a href="index.html" class="back-link-top">
-            <span class="lang-ru">← Вернуться назад</span>
-            <span class="lang-en" style="display:none;">← Go back</span>
+            <span class="ru">← Вернуться назад</span>
+            <span class="en" style="display:none;">← Go back</span>
         </a>
         <div class="lang-switch">
             <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
             <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <div class="nickname">chudovysko</div>
-        <div class="tagline">
-            <span class="lang-ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
-            <span class="lang-en" style="display:none;">Testo Mamy Shredyngerah — Art & Python Development</span>
-        </div>
     </header>
 
     <main>
         <h1>
-            <span class="lang-ru">Политика Конфиденциальности</span>
-            <span class="lang-en" style="display:none;">Privacy Policy</span>
+            <span class="ru">Политика Конфиденциальности</span>
+            <span class="en" style="display:none;">Privacy Policy</span>
         </h1>
 
         <section>
             <h2>
-                <span class="lang-ru">1. Общие положения</span>
-                <span class="lang-en" style="display:none;">1. General Overview</span>
+                <span class="ru">1. Общие положения</span>
+                <span class="en" style="display:none;">1. General Overview</span>
             </h2>
             <p>
-                <span class="lang-ru">Приложение <b>AutoPosterApp</b> является приватным программным инструментом автоматизации публикации цифрового авторского контента chudovysko в социальные сети.</span>
-                <span class="lang-en" style="display:none;">The <b>AutoPosterApp</b> application is a private software tool for automated publishing of chudovysko's digital artwork across social media platforms.</span>
+                <span class="ru">Приложение <b>AutoPosterApp</b> является приватным программным инструментом автоматизации публикации цифрового авторского контента chudovysko в социальные сети.</span>
+                <span class="en" style="display:none;">The <b>AutoPosterApp</b> application is a private software tool for automated publishing of chudovysko's digital artwork across social media platforms.</span>
             </p>
         </section>
 
         <section>
             <h2>
-                <span class="lang-ru">2. Сбор и обработка персональных данных</span>
-                <span class="lang-en" style="display:none;">2. Data Collection & Processing</span>
+                <span class="ru">2. Сбор и обработка персональных данных</span>
+                <span class="en" style="display:none;">2. Data Collection &amp; Processing</span>
             </h2>
             <p>
-                <span class="lang-ru">Приложение не производит сбор, хранение или передачу сторонним лицам личных данных пользователей. Все токены авторизации и API-ключи платформ хранятся строго локально в изолированном файле конфигурации <code>settings.py</code>.</span>
-                <span class="lang-en" style="display:none;">The application does not collect, store, or share any personal user data. All authorization tokens and API credentials are stored strictly locally within the isolated <code>settings.py</code> configuration file.</span>
+                <span class="ru">Приложение не производит сбор, хранение или передачу сторонним лицам личных данных пользователей. Все токены авторизации и API-ключи платформ хранятся строго локально в изолированном файле конфигурации <code>settings.py</code>.</span>
+                <span class="en" style="display:none;">The application does not collect, store, or share any personal user data. All authorization tokens and API credentials are stored strictly locally within the isolated <code>settings.py</code> configuration file.</span>
             </p>
         </section>
 
         <section>
             <h2>
-                <span class="lang-ru">3. Права и обратная связь</span>
-                <span class="lang-en" style="display:none;">3. Rights & Contact</span>
+                <span class="ru">3. Права и обратная связь</span>
+                <span class="en" style="display:none;">3. Rights &amp; Contact</span>
             </h2>
             <p>
-                <span class="lang-ru">По любым техническим и юридическим вопросам верификации приложений вы можете обратиться напрямую по указанным контактам в колонтитуле сайта.</span>
-                <span class="lang-en" style="display:none;">For any technical or legal app verification inquiries, feel free to reach out via the contact email provided in the site footer.</span>
+                <span class="ru">По любым техническим и юридическим вопросам верификации приложений вы можете обратиться напрямую по указанным контактам в колонтитуле сайта.</span>
+                <span class="en" style="display:none;">For any technical or legal app verification inquiries, feel free to reach out via the contact email provided in the site footer.</span>
             </p>
         </section>
     </main>
@@ -233,13 +210,13 @@
             <span>© 2026 chudovysko (Testo Mamy Shredyngerah)</span>
             <span class="footer-dot">•</span>
             <a href="privacy.html" class="footer-link">
-                <span class="lang-ru">Политика Конфиденциальности</span>
-                <span class="lang-en" style="display:none;">Privacy Policy</span>
+                <span class="ru">Политика Конфиденциальности</span>
+                <span class="en" style="display:none;">Privacy Policy</span>
             </a>
             <span class="footer-dot">•</span>
             <a href="mailto:koheyre.yuki@gmail.com" class="footer-link">
-                <span class="lang-ru">Для обратной связи со мной</span>
-                <span class="lang-en" style="display:none;">Contact me</span>
+                <span class="ru">Для обратной связи со мной</span>
+                <span class="en" style="display:none;">Contact me</span>
             </a>
         </div>
     </footer>
@@ -247,8 +224,8 @@
     <script>
         function setLang(lang) {
             const isRu = lang === 'ru';
-            document.querySelectorAll('.lang-ru').forEach(el => el.style.display = isRu ? '' : 'none');
-            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isRu ? 'none' : '');
+            document.querySelectorAll('.ru').forEach(el => el.style.display = isRu ? '' : 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = isRu ? 'none' : '');
             
             document.getElementById('btn-ru').classList.toggle('active', isRu);
             document.getElementById('btn-en').classList.toggle('active', !isRu);
