@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoPosterApp | Architecture & DevLog</title>
+    <title>AutoPosterApp | Architecture & Specs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="[suspicious link removed]" rel="stylesheet">
     <style>
         :root {
             --bg-color: #121212;
-            --card-bg: rgba(26, 22, 18, 0.7);
+            --card-bg: rgba(26, 22, 18, 0.75);
             --text-color: #e6e4df;
             --amber-yellow: #d4a359;
             --amber-hover: #e5b36a;
-            --amber-glow: rgba(212, 163, 89, 0.4);
             --ivory: #f5f5f0;
         }
 
@@ -36,23 +35,42 @@
 
         header {
             position: relative;
-            padding: 2.5rem 1.5rem 1.2rem;
+            padding: 2.2rem 1.5rem 1.2rem;
             text-align: center;
-            background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%);
+            background: #121212;
         }
 
+        /* Кнопка Вернуться назад слева */
+        .back-link-top {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.5rem;
+            color: var(--amber-yellow);
+            text-decoration: none;
+            font-family: 'Alegreya', serif;
+            font-size: 1.05rem;
+            transition: color 0.25s ease;
+            z-index: 10;
+        }
+
+        .back-link-top:hover {
+            color: var(--amber-hover);
+            text-decoration: underline;
+        }
+
+        /* Кнопки переключения языка справа */
         .lang-switch {
             position: absolute;
             top: 1.2rem;
             right: 1.5rem;
             display: flex;
-            gap: 0.5rem;
+            gap: 0.4rem;
             z-index: 10;
         }
 
         .lang-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(212, 163, 89, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 163, 89, 0.4);
             color: var(--ivory);
             padding: 0.35rem 0.8rem;
             font-family: 'Alegreya', serif;
@@ -67,38 +85,37 @@
             color: #121212;
             border-color: var(--amber-yellow);
             font-weight: bold;
-            box-shadow: 0 0 10px var(--amber-glow);
         }
 
         .nickname {
             font-family: 'Rakkas', cursive;
-            font-size: 3.4rem;
+            font-size: 3.5rem;
             color: var(--amber-yellow);
             line-height: 1.1;
-            letter-spacing: 1px;
         }
 
         .tagline {
             font-family: 'PT Serif', serif;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--ivory);
             margin-top: 0.4rem;
             opacity: 0.95;
         }
 
+        /* Баннер 3 (3:1) на 2 странице */
         .banner-cover {
             width: 100%;
             max-width: 1000px;
-            margin: 1rem auto 2rem;
+            margin: 1.2rem auto 2rem;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-            border: 1px solid rgba(212, 163, 89, 0.25);
+            border: 1px solid rgba(212, 163, 89, 0.3);
+            aspect-ratio: 3 / 1;
         }
 
         .banner-cover img {
             width: 100%;
-            aspect-ratio: 3 / 1;
+            height: 100%;
             object-fit: cover;
             display: block;
         }
@@ -119,14 +136,14 @@
         }
 
         h1 {
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             text-align: center;
             margin-bottom: 1.5rem;
         }
 
         h2 {
-            font-size: 1.8rem;
-            border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+            font-size: 1.7rem;
+            border-bottom: 1px solid rgba(212, 163, 89, 0.3);
             padding-bottom: 0.4rem;
             margin-top: 2rem;
         }
@@ -136,7 +153,7 @@
             align-items: center;
             gap: 1.8rem;
             background: var(--card-bg);
-            border: 1px solid rgba(212, 163, 89, 0.3);
+            border: 1px solid rgba(212, 163, 89, 0.35);
             border-radius: 12px;
             padding: 1.5rem;
             margin-bottom: 2rem;
@@ -148,7 +165,7 @@
             object-fit: cover;
             border-radius: 14px;
             border: 3px solid var(--amber-yellow);
-            box-shadow: 0 0 15px rgba(212, 163, 89, 0.35);
+            box-shadow: 0 0 15px rgba(212, 163, 89, 0.3);
             flex-shrink: 0;
         }
 
@@ -161,7 +178,8 @@
         .feature-list li {
             position: relative;
             padding-left: 1.8rem;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.9rem;
+            font-size: 1.08rem;
         }
 
         .feature-list li::before {
@@ -171,36 +189,14 @@
             color: var(--amber-yellow);
         }
 
-        .back-nav {
-            margin-top: 2.5rem;
-            text-align: center;
-        }
-
-        .back-btn {
-            display: inline-block;
-            padding: 0.6rem 1.4rem;
-            border-radius: 6px;
-            background: rgba(212, 163, 89, 0.15);
-            border: 1px solid var(--amber-yellow);
-            color: var(--amber-yellow);
-            text-decoration: none;
-            font-family: 'Vollkorn', serif;
-            font-weight: 700;
-            transition: all 0.25s ease;
-        }
-
-        .back-btn:hover {
-            background: var(--amber-yellow);
-            color: #121212;
-        }
-
+        /* Колонтитул (Footer) */
         footer {
             background-color: #0a0a0a;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding: 1.2rem 1rem;
             text-align: center;
             font-family: 'Alegreya', serif;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             font-weight: 400;
             color: var(--ivory);
         }
@@ -216,7 +212,7 @@
         .footer-link {
             color: var(--ivory);
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: color 0.25s ease, text-decoration 0.25s ease;
         }
 
         .footer-link:hover {
@@ -231,20 +227,24 @@
 </head>
 <body>
     <header>
+        <a href="index.html" class="back-link-top">
+            <span class="lang-ru">← Вернуться назад</span>
+            <span class="lang-en" style="display:none;">← Go back</span>
+        </a>
         <div class="lang-switch">
             <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
             <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
         <div class="nickname">chudovysko</div>
         <div class="tagline">
-            <span class="lang-ru">Тесто Мамы Шрёдингера — Art & Python Development</span>
+            <span class="lang-ru">Тесто Мамы Шрёдингера — Арт и Python-разработка</span>
             <span class="lang-en" style="display:none;">Testo Mamy Schroedingera — Art & Python Development</span>
         </div>
     </header>
 
-    <!-- Обложка: Баннер 2 -->
+    <!-- Баннер 3 (3:1) на странице 2 -->
     <div class="banner-cover">
-        <img src="баннер 2.png" alt="App Architecture Cover Banner 2">
+        <img src="баннер 3.png" alt="AutoPosterApp Cover Banner 3">
     </div>
 
     <main>
@@ -271,21 +271,14 @@
                 <span class="lang-en" style="display:none;"><b>Connected Platforms:</b> Telegram (HTML), Discord (Webhooks), Tumblr (Markdown), Pinterest Sandbox (Carousels / image.cx), Bluesky (AT Protocol).</span>
             </li>
             <li>
-                <span class="lang-ru"><b>Умная компрессия Pillow:</b> В модуле Bluesky настроено авто-сжатие файлов на лету (&lt; 1.5 МБ) для соблюдения лимитов BLOB.</span>
+                <span class="lang-ru"><b>Умная компрессия Pillow:</b> В модуле Bluesky (_get_image_bytes) настроено авто-сжатие файлов на лету (&lt; 1.5 МБ) для соблюдения лимитов BLOB.</span>
                 <span class="lang-en" style="display:none;"><b>Pillow Smart Compression:</b> On-the-fly image optimization (&lt; 1.5 MB) in the Bluesky module to ensure BLOB limit compliance.</span>
             </li>
             <li>
-                <span class="lang-ru"><b>Двухуровневая защита от дубликатов:</b> MD5-хэширование файлов для предотвращения повторной выгрузки на хостинг и журнала контрольных записей.</span>
-                <span class="lang-en" style="display:none;"><b>Two-tier Deduplication:</b> MD5 hashing of artwork files preventing redundant cloud storage uploads and portfolio duplication.</span>
+                <span class="lang-ru"><b>Защита от дубликатов:</b> Проверка повторов по MD5-хэшам через published_history.json предотвращает повторную выгрузку контента.</span>
+                <span class="lang-en" style="display:none;"><b>Deduplication Guard:</b> MD5 hash verification via published_history.json preventing redundant media uploads.</span>
             </li>
         </ul>
-
-        <div class="back-nav">
-            <a href="index.html" class="back-btn">
-                <span class="lang-ru">← На главную</span>
-                <span class="lang-en" style="display:none;">← Back to Hub</span>
-            </a>
-        </div>
     </main>
 
     <footer>
